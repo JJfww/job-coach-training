@@ -1439,7 +1439,7 @@ const COURSE = {
               ['<strong>7. Modeling</strong>', 'The coach or a coworker shows the step done correctly, then hands it back', 'Rosa loads one rack while Maya watches'],
               ['<strong>8. Physical or touch</strong><br>Most restrictive', 'Guiding the student’s movement, from a light tap to hand-over-hand', 'A light touch on the elbow to start moving'],
             ] },
-            { type: 'coach', kind: 'tip', html: 'If you need physical guidance for safety, use a gentle touch on the arm or elbow, not holding hands. Follow program policy and the student’s consent.' },
+            { type: 'coach', kind: 'tip', html: 'If you need physical guidance for safety, use a gentle touch on the arm or elbow. Follow program policy and the student’s consent.' },
           ],
         },
         {
@@ -1466,7 +1466,7 @@ const COURSE = {
           blocks: [
             { type: 'cards', items: [
               { title: 'Say less', tone: 'yellow', items: ['Use one short prompt, such as “Next?”', 'Use the same words each time', 'Don’t explain while the student is working', 'Don’t rely only on words. Some students do better with a picture or a model.'] },
-              { title: 'Wait longer', tone: 'gray', items: ['Count silently to five or more before adding help', 'Don’t repeat or rephrase too soon; it makes the student start over', 'Watch for signs the student is thinking', 'Give extra time to students who use AAC'] },
+              { title: 'Wait longer', tone: 'gray', items: ['Give the student ample wait time before adding help. How much will vary by student.', 'Don’t repeat or rephrase too soon', 'Watch for signs the student is thinking', 'Give extra time to students who use AAC'] },
             ] },
             { type: 'coach', kind: 'trap', html: 'Ben asks Luis, “Okay, what do you need to do now? Remember the spray? Where’s the spray bottle? Can you get it?” That’s four prompts in five seconds. Luis stops to sort through them and doesn’t start.' },
             { type: 'coach', kind: 'say', html: '“Luis, what’s next?” Then wait.' },
@@ -1497,7 +1497,7 @@ const COURSE = {
           id: 'm5-levels',
           kind: 'Try it',
           title: 'Practice: name the prompt',
-          lead: 'Choose the level of our hierarchy that each example shows.',
+          lead: 'Choose the level of the hierarchy that each example shows.',
           activity: { type: 'choice', items: [
             {
               id: 'm5-level-q1',
@@ -1532,7 +1532,7 @@ const COURSE = {
               prompt: 'Which of these prompts is the least restrictive?',
               options: ['Direct verbal: “Wipe the table.”', 'Modeling the step', 'Visual: a photo of a clean table on the cart', 'Gestural: pointing to the cloth'],
               answer: 2,
-              explain: 'In our hierarchy, a visual or picture prompt is less restrictive than verbal, gestural, or modeling prompts. Only natural cues are less restrictive.',
+              explain: 'A visual or picture prompt is less restrictive than verbal, gestural, or modeling prompts. Only natural cues are less restrictive.',
             },
           ] },
         },
@@ -1560,7 +1560,7 @@ const COURSE = {
           lead: 'Giving feedback is your job. Accepting it is part of the Workplace Standard.',
           blocks: [
             { type: 'cards', items: [
-              { title: 'Do', tone: 'yellow', items: ['Name exactly what went well: “All four chairs are pushed in.”', 'Name one thing to change, and how', 'Use the same respect you would give any coworker', 'Celebrate with a high five or fist bump, if the student likes that'] },
+              { title: 'Do', tone: 'yellow', items: ['Name exactly what went well: “All four chairs are pushed in.”', 'Name one thing to change, and how', 'Use the same respect you would give any coworker', 'Now and then, such as after a good shift, celebrate with a high five or fist bump if the student likes that. Not after every step.'] },
               { title: 'Avoid', tone: 'coral', items: ['“Good job” over and over', 'Tangible rewards like candy or coffee', 'Correcting in front of customers or coworkers when it can wait', 'Hugs as a routine'] },
             ] },
             { type: 'p', html: 'Each time you give feedback calmly and the student uses it, they practice accepting constructive feedback, one of the soft skills in the Workplace Standard. Over time, help the student take feedback from the supervisor too.' },
@@ -1632,9 +1632,15 @@ const COURSE = {
           id: 'm5-plan',
           kind: 'Try it',
           title: 'Practice: write a fading plan',
-          lead: 'Use the worked example with Luis and his picture sequence. Fill in every blank.',
+          lead: 'Use the worked example with Luis and his picture sequence. Your plan answers five questions. Use these sentence starters.',
           blocks: [
-            { type: 'scenario', html: '“When ___ happens, wait ___ seconds. If Luis does not start ___, use ___. Record ___ for ___ room resets. Fade next by ___ if ___.”' },
+            { type: 'list', ordered: true, items: [
+              '<strong>When will Ben wait, and for how long?</strong> When Luis ___, Ben waits ___ seconds.',
+              '<strong>What prompt will Ben use?</strong> If Luis doesn’t start the next step, Ben ___.',
+              '<strong>What will Ben record?</strong> Ben records ___.',
+              '<strong>For how long?</strong> Ben records it for ___ room resets.',
+              '<strong>What is the next fading step?</strong> If Luis ___, Ben fades by ___.',
+            ] },
           ],
           activity: {
             type: 'write',
@@ -1642,7 +1648,14 @@ const COURSE = {
               { id: 'm5-plan-fade', prompt: 'Write the full plan. Use only one fading change, and name what you will record.' },
             ],
             model: [
-              { type: 'scenario', html: '“When Luis finishes a step and the next photo is showing, wait 5 seconds. If Luis does not start the next step, ask, ‘What’s next?’ Record the steps he starts on his own and the prompt used, for 5 room resets. Fade next by standing in the doorway if Luis starts at least 8 of 9 steps on his own.”' },
+              { type: 'list', ordered: true, items: [
+                'When Luis finishes a step and the next photo is showing, Ben waits 5 seconds.',
+                'If Luis doesn’t start the next step, Ben asks, “What’s next?”',
+                'Ben records which steps Luis starts on his own and the prompt used for the others.',
+                'Ben records it for 5 room resets.',
+                'If Luis starts at least 8 of 9 steps on his own, Ben fades by standing in the doorway.',
+              ] },
+              { type: 'p', html: 'What makes this plan work:' },
               { type: 'list', items: [
                 'The natural cue is the picture sequence, not Ben’s voice',
                 'The prompt is indirect verbal, which is less restrictive than telling Luis each step',
