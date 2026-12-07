@@ -2,8 +2,7 @@
  * Course content. Shared by the web page and the Apps Script server, so the server can
  * check every answer against the same questions the learner saw.
  *
- * Modules 1 to 5 are built; Modules 1 to 3 are converted from the archived Claude edition deck (tools/build_job_coach_claude_edition.mjs, output in archive/bento/).
- * Modules with no screens show as "Coming soon".
+ * Every module and the capstone are built; Modules 1 to 3 are converted from the archived Claude edition deck (tools/build_job_coach_claude_edition.mjs, output in archive/bento/).
  *
  * Screen blocks: p, list, table, cards, callout, scenario, plus:
  *   outcomes  the module's outcomes list (module.outcomes)
@@ -36,7 +35,7 @@ const COURSE = {
   title: 'Job Coach Training',
   subtitle: 'Independence in Practice',
   // Saved with every record so old answers can be matched to the wording they answered.
-  version: '2026-11-20.1',
+  version: '2026-12-07.2',
   // The course overview on the home page. Mirrors the "Course goals" screen in the deck.
   goals: [
     'Protect the student’s role as the worker and decision maker',
@@ -750,7 +749,7 @@ const COURSE = {
               ['<strong>Task hierarchy</strong>', 'The ordered relationship among the whole job, major task parts, individual steps, and smaller actions when a step needs more breakdown'],
               ['<strong>Observable step</strong>', 'One action with a visible result that two people would agree did or did not happen'],
               ['<strong>Workplace Standard</strong>', 'What the workplace expects of any worker doing this task: completion, quality and safety, pace, and independence. It tells you when a step or task is done to expectations.'],
-              ['<strong>Baseline</strong>', 'A record of how the student does each step before teaching or a new support begins'],
+              ['<strong>Baseline</strong>', 'A record of how the student does each step at the start, before teaching or a new support begins'],
             ] },
           ],
         },
@@ -868,27 +867,27 @@ const COURSE = {
           id: 'm3-baseline',
           kind: 'See it',
           title: 'Assess each step to find where training begins',
-          lead: 'Before teaching, watch the student do the whole task with no added help, when it is safe. Record each step as done independently (+) or not yet (−).',
+          lead: 'On the first day, ask the student to do the whole task with no added help, when it is safe. Record each step as done independently (+) or not yet (−). That record is the baseline. Teaching starts the same day.',
           blocks: [
-            { type: 'table', head: ['Luis’s step', 'Day 1', 'Day 2', 'Day 3'], rows: [
-              ['1. Take the cart to the room', '+', '+', '+'],
-              ['2. Throw away trash', '+', '+', '+'],
-              ['3. Items to lost and found', '+', '+', '+'],
-              ['4. Spray cleaner on one table', '−', '−', '−'],
-              ['5. Wipe the whole table', '−', '−', '+'],
-              ['6. Check for spots', '−', '−', '−'],
-              ['7. Push in chairs', '+', '+', '+'],
-              ['8. Return the cart', '+', '+', '+'],
-              ['9. Tell Mr. Okafor', '−', '−', '−'],
+            { type: 'table', head: ['Luis’s step', 'First day (baseline)'], rows: [
+              ['1. Take the cart to the room', '+'],
+              ['2. Throw away trash', '+'],
+              ['3. Items to lost and found', '+'],
+              ['4. Spray cleaner on one table', '−'],
+              ['5. Wipe the whole table', '−'],
+              ['6. Check for spots', '−'],
+              ['7. Push in chairs', '+'],
+              ['8. Return the cart', '+'],
+              ['9. Tell Mr. Okafor', '−'],
             ] },
             { type: 'predict', prompt: 'Where should Ben start teaching?',
               options: ['At step 1, teaching the whole task from the beginning', 'At the steps Luis can’t do yet: 4, 5, 6, and 9', 'At whichever step Ben thinks is hardest'],
               responses: [
                 'Luis already does steps 1, 2, 7, and 8 on his own. Reteaching them wastes his time and adds prompts he doesn’t need.',
-                'That’s it. Training begins where skill ends. Steps that are just starting to come, like 5, are teaching targets too until they are consistent.',
+                'That’s it. Training begins where skill ends. Ben records the baseline once, then starts teaching those steps the same day.',
                 'Ben’s guess may be wrong. The baseline shows exactly which steps need teaching.',
               ] },
-            { type: 'p', html: '<strong>Ben teaches steps 4, 5, 6, and 9.</strong> He leaves the steps Luis already does alone. Repeat the assessment on two or three days if performance varies, and on any step that affects safety, step in and record it as not yet.' },
+            { type: 'p', html: '<strong>Ben starts teaching steps 4, 5, 6, and 9 that same day,</strong> and keeps recording each step as he teaches. He leaves the steps Luis already does alone. On any step that affects safety, step in and record it as not yet.' },
           ],
         },
         {
@@ -1068,7 +1067,7 @@ const COURSE = {
         'Compare forward chaining, backward chaining, and total-task instruction.',
         'Choose a strategy based on the student, the task, and which way is easier to teach.',
         'Plan what happens during the steps the student is not learning yet, without doing the student’s work.',
-        'Move a skill from learning it, to doing it at pace, to doing it anywhere.',
+        'Guide the student through the stages of learning a skill: acquisition (learning it), fluency (doing it at pace), and generalization (doing it anywhere).',
       ],
       screens: [
         {
@@ -1089,10 +1088,10 @@ const COURSE = {
           blocks: [
             { type: 'table', head: ['Term', 'What it means'], rows: [
               ['<strong>Chaining</strong>', 'Teaching the steps of a task analysis one link at a time, in order, until the student does the whole task'],
-              ['<strong>Forward chaining</strong>', 'Teach the first step first. Once it is mastered, the student does it and learns the second step, and so on.'],
-              ['<strong>Backward chaining</strong>', 'The same, in reverse. Teach the last step first, then work back toward the beginning.'],
+              ['<strong>Forward chaining</strong>', 'Teach the first step first. During the later steps, the student watches you model them. Once the first step is mastered, the student does it and learns the second step, and so on.'],
+              ['<strong>Backward chaining</strong>', 'Teach the last step first. The task still happens in order: during the earlier steps, the student watches you model them or watches a coworker do them. Then the student does the last step. Once it is mastered, teach the step before it, and work back toward the beginning.'],
               ['<strong>Total-task instruction</strong>', 'The student does every step, every time, with the least help needed on each step'],
-              ['<strong>Mastered step</strong>', 'A step the student does correctly, without help, across several days'],
+              ['<strong>Mastered step</strong>', 'A step the student does correctly, without help, across several days, and in more than one setting when possible'],
             ] },
           ],
         },
@@ -1110,7 +1109,7 @@ const COURSE = {
               'Hang the key back on the cart',
             ] },
             { type: 'table', head: ['', 'Forward chaining', 'Backward chaining'], rows: [
-              ['<strong>Teaching starts with</strong>', 'Step 1. Ben models steps 2 to 5 while Luis watches.', 'Step 5. Ben models steps 1 to 4 while Luis watches, then Luis does step 5.'],
+              ['<strong>Teaching starts with</strong>', 'Ben teaches step 1, then models steps 2 to 5 while Luis watches.', 'Step 5. Ben models steps 1 to 4 while Luis watches, then Luis does step 5.'],
               ['<strong>Once that step is mastered</strong>', 'Luis does step 1 and learns step 2.', 'Luis learns step 4, then does step 5.'],
               ['<strong>And so on, until</strong>', 'Luis does all five steps.', 'Luis does all five steps.'],
               ['<strong>A good fit when</strong>', 'The task is new, and the first steps set up everything after them.', 'Finishing matters to the student, so every practice ends with a finished task.'],
@@ -1135,15 +1134,15 @@ const COURSE = {
           id: 'm4-choose',
           kind: 'Learn',
           title: 'Choosing a strategy',
-          lead: 'Our program guide says the strategy depends on the student, the task, and which way will be easier to teach. These questions help.',
+          lead: 'The right strategy depends on the student, the task, and which way will be easier to teach. These questions help.',
           blocks: [
             { type: 'table', head: ['Ask', 'If yes, consider'], rows: [
               ['Is the task new, and do the first steps set up the rest?', 'Forward chaining'],
               ['Does the student do most early steps but stop before finishing?', 'Backward chaining'],
               ['Does finishing the task matter to the student?', 'Backward chaining'],
               ['Is the task done often, and does the student already do many steps?', 'Total-task instruction'],
-              ['Would you end up doing steps while the student stands by?', 'Rethink the plan with the work experience coordinator'],
             ] },
+            { type: 'callout', tone: 'coral', html: 'Check every plan: does it keep the student part of every step, doing it, practicing it, or watching you model it? If not, change the plan before you start, with your work experience coordinator.' },
             { type: 'callout', tone: 'dark', html: 'Pick the plan that gives the student the most real practice and the clearest path to fading your help.' },
           ],
         },
@@ -1207,7 +1206,7 @@ const COURSE = {
           id: 'm4-stages',
           kind: 'Learn',
           title: 'Learn it, speed it up, use it anywhere',
-          lead: 'Our program teaches every skill in three stages. Together they lead to the Workplace Standard.',
+          lead: 'We teach every skill in three stages. Together they lead to the Workplace Standard.',
           blocks: [
             { type: 'table', head: ['Stage', 'The question', 'Toward the Workplace Standard'], rows: [
               ['<strong>Acquisition</strong>', 'Has the student learned the steps?', 'Completion and quality'],
@@ -1216,6 +1215,24 @@ const COURSE = {
             ] },
             { type: 'callout', tone: 'yellow', html: 'If a student isn’t learning a skill, change the teaching plan, not the student. Problem-solve with your work experience coordinator.' },
             { type: 'coach', kind: 'tip', html: 'To build fluency, try a visual support, a short break at a set time, or practice at the real pace for part of a shift. Don’t push for speed before the steps are right.' },
+          ],
+        },
+        {
+          id: 'm4-ready',
+          kind: 'Learn',
+          title: 'Ready to leave on time: a routine the student owns',
+          lead: 'Attendance and punctuality is one of the six soft skills in the Workplace Standard. Students ride program transportation, so getting to work on time isn’t all on them. Being ready to leave on time is.',
+          blocks: [
+            { type: 'p', html: 'Before leaving for work, the student completes a short routine:' },
+            { type: 'list', ordered: true, items: [
+              'Use the restroom.',
+              'Clean up their area.',
+              'Gather their supports, such as Maya’s phone with her checklist app, or Luis’s speech app and headphones.',
+              'Set their alarms.',
+            ] },
+            { type: 'p', html: 'Teach it like any other task: a task analysis, a chaining strategy, and prompts that fade. A picture sequence or checklist can help, and the clock or an alarm becomes the natural cue.' },
+            { type: 'coach', kind: 'trap', html: 'The van is waiting, so Ben grabs Luis’s headphones and speech app for him. Luis is on time, but Ben did step 3. Next time, start the routine earlier so Luis has time to do every step himself.' },
+            { type: 'callout', tone: 'gray', html: 'The goal is a student who is responsible for getting ready, not a coach who gets the student ready.' },
           ],
         },
         {
@@ -1240,7 +1257,7 @@ const COURSE = {
           id: 'm4-pick',
           kind: 'Try it',
           title: 'Practice: choose a chaining strategy',
-          lead: 'Choose a strategy for each student. Other choices can be defensible, so read the reasoning after each answer.',
+          lead: 'All of these choices can be defensible. Pick the best fit for each student, then read the reasoning after each answer.',
           activity: { type: 'choice', items: [
             {
               id: 'm4-pick-q1',
@@ -1331,7 +1348,7 @@ const COURSE = {
               prompt: 'What decides which chaining strategy to use?',
               options: ['The coach’s favorite method', 'The student, the task, and which way is easier to teach', 'Always forward chaining for new students', 'The supervisor’s preference'],
               answer: 1,
-              explain: 'Our program guide puts it this way: the strategy depends on the student, the task, and which way will be easier to teach.',
+              explain: 'The right strategy depends on the student, the task, and which way will be easier to teach.',
             },
             {
               id: 'm4-cp-fluency',
@@ -1415,10 +1432,10 @@ const COURSE = {
           lead: 'The goal is for natural cues to do the job your prompts are doing now.',
           blocks: [
             { type: 'table', head: ['Situation', 'Natural cue', 'Added prompt'], rows: [
-              ['Restocking napkins at the café', 'The napkin holder is empty', 'Ben says, “Napkins are low.”'],
-              ['Ending break', 'The clock on the break room wall', 'Ben taps the table'],
+              ['Restocking napkins at the café', 'The napkin holder is empty', 'Ben says, “Check the napkins.”'],
+              ['Ending break', 'The clock on the break room wall', 'Ben points to the clock'],
               ['Next step of a room reset', 'The next photo in Luis’s picture sequence', 'Ben points to the spray bottle'],
-              ['Helping a customer', 'A customer asks Maya where the pasta is', 'Ben whispers, “Help her.”'],
+              ['Facing grocery shelves', 'An empty box on the shelf', 'Ben says, “Take out the empty box.”'],
             ] },
             { type: 'callout', tone: 'dark', html: 'Ask yourself: when I leave, which cue will still be here?' },
           ],
@@ -1426,8 +1443,8 @@ const COURSE = {
         {
           id: 'm5-hierarchy',
           kind: 'Learn',
-          title: 'Our prompt hierarchy',
-          lead: 'Our program uses eight levels, from least restrictive at the top to most restrictive at the bottom. Our goal is to progress toward natural cues.',
+          title: 'The prompt hierarchy',
+          lead: 'We use eight levels, from least restrictive at the top to most restrictive at the bottom. The goal is to progress toward natural cues.',
           blocks: [
             { type: 'table', head: ['Level', 'What it is', 'Example'], rows: [
               ['<strong>1. Natural cues</strong><br>Least restrictive', 'Something in the setting that tells the student it’s time to act', 'The trash can is full'],
@@ -1439,7 +1456,7 @@ const COURSE = {
               ['<strong>7. Modeling</strong>', 'The coach or a coworker shows the step done correctly, then hands it back', 'Rosa loads one rack while Maya watches'],
               ['<strong>8. Physical or touch</strong><br>Most restrictive', 'Guiding the student’s movement, from a light tap to hand-over-hand', 'A light touch on the elbow to start moving'],
             ] },
-            { type: 'coach', kind: 'tip', html: 'If you need physical guidance for safety, use a gentle touch on the arm or elbow. Follow program policy and the student’s consent.' },
+            { type: 'coach', kind: 'tip', html: 'If the student needs physical guidance for safety, use a gentle touch on the arm or elbow.' },
           ],
         },
         {
@@ -1450,7 +1467,7 @@ const COURSE = {
           blocks: [
             { type: 'list', ordered: true, items: [
               '<strong>Cue:</strong> Make sure the natural cue is there and the student can see it.',
-              '<strong>Wait:</strong> Stay quiet for the agreed time.',
+              '<strong>Wait:</strong> Stay quiet and give the student ample wait time. How long varies by student.',
               '<strong>Prompt:</strong> Give the least restrictive prompt that might work. If the student still doesn’t start, move one level, not straight to the bottom.',
               '<strong>Hand it back:</strong> As soon as the student starts, step back.',
               '<strong>Fade:</strong> Next time, try less help first.',
@@ -1466,7 +1483,7 @@ const COURSE = {
           blocks: [
             { type: 'cards', items: [
               { title: 'Say less', tone: 'yellow', items: ['Use one short prompt, such as “Next?”', 'Use the same words each time', 'Don’t explain while the student is working', 'Don’t rely only on words. Some students do better with a picture or a model.'] },
-              { title: 'Wait longer', tone: 'gray', items: ['Give the student ample wait time before adding help. How much will vary by student.', 'Don’t repeat or rephrase too soon', 'Watch for signs the student is thinking', 'Give extra time to students who use AAC'] },
+              { title: 'Wait longer', tone: 'gray', items: ['Give ample wait time before adding help. Learn how long this student needs. Counting silently can help.', 'Don’t repeat or rephrase too soon', 'Watch for signs the student is thinking', 'Give extra time to students who use AAC'] },
             ] },
             { type: 'coach', kind: 'trap', html: 'Ben asks Luis, “Okay, what do you need to do now? Remember the spray? Where’s the spray bottle? Can you get it?” That’s four prompts in five seconds. Luis stops to sort through them and doesn’t start.' },
             { type: 'coach', kind: 'say', html: '“Luis, what’s next?” Then wait.' },
@@ -1589,7 +1606,7 @@ const COURSE = {
           id: 'm5-path',
           kind: 'Learn',
           title: 'From the first day to independence',
-          lead: 'Our program follows these steps with every placement. Fading is gradual and based on the student’s performance.',
+          lead: 'We follow these steps with every placement. Fading is gradual and based on the student’s performance.',
           blocks: [
             { type: 'table', head: ['Step', 'What it looks like'], rows: [
               ['<strong>Start of placement</strong>', 'More support: more frequent prompts and closer supervision'],
@@ -1672,10 +1689,10 @@ const COURSE = {
           activity: { type: 'checkpoint', items: [
             {
               id: 'm5-cp-least',
-              prompt: 'In our prompt hierarchy, which is the least restrictive?',
+              prompt: 'In the prompt hierarchy, which is the least restrictive?',
               options: ['Modeling', 'Natural cues', 'Direct verbal', 'Visual or picture'],
               answer: 1,
-              explain: 'Natural cues are the least restrictive, and our goal is to progress toward them. Physical prompts are the most restrictive.',
+              explain: 'Natural cues are the least restrictive, and the goal is to progress toward them. Physical prompts are the most restrictive.',
             },
             {
               id: 'm5-cp-before',
@@ -1700,10 +1717,10 @@ const COURSE = {
             },
             {
               id: 'm5-cp-feedback',
-              prompt: 'Which feedback fits our program?',
+              prompt: 'Which feedback fits how we coach?',
               options: ['“Good job!” after every step', 'A piece of candy for a finished task', '“All four chairs are pushed in. Next time, check the table for spots.”', 'Saying nothing, so the student stays independent'],
               answer: 2,
-              explain: 'Specific feedback tells the student what went well and what to change. Our program doesn’t use tangible rewards like candy or coffee.',
+              explain: 'Specific feedback tells the student what went well and what to change. We don’t use tangible rewards like candy or coffee.',
             },
             {
               id: 'm5-cp-fade',
@@ -1738,10 +1755,1318 @@ const COURSE = {
         },
       ],
     },
-    { id: 'm6', label: 'Module 6', title: 'Workplace communication, AAC, and natural supports', time: '25 to 30 minutes', learn: 'Support direct communication with supervisors and coworkers', screens: [] },
-    { id: 'm7', label: 'Module 7', title: 'Observation, data, and positive problem-solving', time: '35 to 40 minutes', learn: 'Record what you see and use it to decide what to change', screens: [] },
-    { id: 'm8', label: 'Module 8', title: 'Safety, workplace judgment, partnership, and dignity of risk', time: '30 to 35 minutes', learn: 'Respond to risk with sound judgment while respecting dignity of risk', screens: [] },
-    { id: 'cap', label: 'Capstone', title: 'Plan, coach, observe, and revise', time: '35 to 45 minutes', learn: 'Put it all together in one coaching plan for one student', screens: [] },
+    {
+      id: 'm6',
+      label: 'Module 6',
+      title: 'Workplace communication, AAC, and natural supports',
+      time: '25 to 30 minutes',
+      learn: 'Support direct communication with supervisors and coworkers',
+      question: 'Who is this message for, and who should answer it?',
+      art: 'talkDirect',
+      outcomes: [
+        'Communicate with the student in the student’s preferred mode.',
+        'Support direct communication among the student, supervisor, and coworkers.',
+        'Teach self-advocacy and social communication as job skills.',
+        'Protect AAC as the student’s voice, when applicable.',
+        'Build natural supports without shifting the student’s job to a coworker or you.',
+      ],
+      screens: [
+        {
+          id: 'm6-goals',
+          kind: 'Learn',
+          title: 'What you will be able to do',
+          lead: 'Support direct, accessible communication at work without becoming the permanent messenger. By the end of this module you will be able to:',
+          blocks: [
+            { type: 'outcomes' },
+            { type: 'callout', tone: 'coral', html: '<strong>Why it matters:</strong> if the coach always carries the message, coworkers never learn to talk with the student, and the student’s job depends on the coach.' },
+          ],
+        },
+        {
+          id: 'm6-terms',
+          kind: 'Learn',
+          title: 'Plain-language definitions',
+          lead: 'These terms guide every workplace conversation.',
+          blocks: [
+            { type: 'table', head: ['Term', 'What it means'], rows: [
+              ['<strong>Preferred mode</strong>', 'The way the student chooses to communicate. It may combine speech, AAC, writing, gestures, or signs.'],
+              ['<strong>AAC</strong>', 'Augmentative and alternative communication: tools and methods, such as a speech app, a picture board, or a device, that a person uses to communicate'],
+              ['<strong>Wait time</strong>', 'A planned, quiet pause that gives the student time to take in a message, think, and respond. How much varies by student.'],
+              ['<strong>Self-advocacy</strong>', 'Communicating a choice, question, need, boundary, or request'],
+              ['<strong>Social communication</strong>', 'The everyday talk of a workplace: greetings, thanks, small talk at break, and working things out with coworkers'],
+              ['<strong>Natural supports</strong>', 'Ordinary workplace help that can continue without the coach'],
+            ] },
+            { type: 'callout', tone: 'gray', html: 'Self-advocacy and social communication are two of the six soft skills in the Workplace Standard. You teach them the same way you teach any task.' },
+          ],
+        },
+        {
+          id: 'm6-principles',
+          kind: 'Learn',
+          title: 'Four principles for every exchange',
+          lead: 'Use these whenever you, the student, and someone at work are talking.',
+          blocks: [
+            { type: 'cards', items: [
+              { title: 'Presume competence', tone: 'yellow', items: ['Assume the student understands and has something to say', 'Give the student time to respond. How much varies by student.'] },
+              { title: 'AAC is the student’s voice', tone: 'yellow', items: ['Keep it charged and within the student’s reach', 'Never remove, hide, or speak over it'] },
+              { title: 'Ask before interpreting', tone: 'gray', items: ['Ask the student before you explain their message', 'Share only what the student wants shared'] },
+              { title: 'Talk to the student, not about them', tone: 'gray', items: ['Face the student, not the coworker', 'Don’t discuss the student in front of them as if they aren’t there'] },
+            ] },
+            { type: 'coach', kind: 'tip', html: 'When a supervisor talks to you about the student while the student is right there, turn your body toward the student. People follow where you look.' },
+          ],
+        },
+        {
+          id: 'm6-routine',
+          kind: 'Learn',
+          title: 'Pause, check, prepare, connect',
+          lead: 'When a workplace question comes to you, or the student looks to you for an answer, use this routine.',
+          blocks: [
+            { type: 'list', ordered: true, items: [
+              '<strong>Pause:</strong> Don’t answer right away. Give the student time to respond.',
+              '<strong>Check:</strong> Does the student need support to communicate, or just more time?',
+              '<strong>Prepare:</strong> If needed, offer the student’s script, a saved phrase, a visual, or a quick rehearsal.',
+              '<strong>Connect:</strong> The student communicates directly with the coworker or supervisor.',
+              '<strong>Review:</strong> Afterward, talk it over with the student and plan less coach involvement next time.',
+            ] },
+            { type: 'coach', kind: 'say', html: 'To redirect: “Carla is the one who knows. Do you want to ask her?” Then step back.' },
+          ],
+        },
+        {
+          id: 'm6-worked-example',
+          kind: 'See it',
+          title: 'Worked example: a changed stocking order',
+          lead: 'Carla changes the usual order for stocking aisle 5 because of a delivery. Maya stops, then looks at Ben.',
+          blocks: [
+            { type: 'predict', prompt: 'What would you do?',
+              options: ['Explain the new order to Maya yourself', 'Wait, then help Maya ask Carla', 'Tell Maya to keep the usual order until Carla notices'],
+              responses: [
+                'Maya gets the answer fast, but she learns that questions go through Ben. Next time Ben isn’t there, she stops again. See what Dana suggested.',
+                'That’s Dana’s suggestion. Carla knows the new order, and Maya builds a habit of asking her lead, which is one of her goals.',
+                'That avoids the question and may cause a mistake Carla has to fix. Maya needs a way to ask, not a way around asking.',
+              ] },
+            { type: 'list', ordered: true, items: [
+              '<strong>Pause:</strong> Ben waits and doesn’t explain the new order.',
+              '<strong>Check:</strong> Maya still looks unsure after waiting, so she needs a way to ask, not more time.',
+              '<strong>Prepare:</strong> Ben points to the question saved in Maya’s checklist app: “Can you show me which shelf comes next?”',
+              '<strong>Connect:</strong> Maya asks Carla, who shows her the new order.',
+              '<strong>Review:</strong> After the task, Maya adds the delivery-day order to her checklist.',
+            ] },
+          ],
+        },
+        {
+          id: 'm6-who-answers',
+          kind: 'Try it',
+          title: 'Practice: who should answer?',
+          lead: 'Choose the strongest response for each moment.',
+          activity: { type: 'choice', items: [
+            {
+              id: 'm6-who-q1',
+              prompt: 'Mr. Okafor tells Ben, “Have Luis do the break room first today.” Luis is standing next to Ben.',
+              options: ['Ben tells Luis, “Break room first.”', 'Ben turns to Luis and waits, so Mr. Okafor tells Luis directly', 'Ben writes it on Luis’s picture sequence without saying anything'],
+              answer: 1,
+              explain: 'Turning toward Luis and waiting invites Mr. Okafor to speak to Luis himself. Ben stops being the messenger.',
+            },
+            {
+              id: 'm6-who-q2',
+              prompt: 'Luis runs out of hand towels on his cart. He looks at Ben.',
+              options: ['Ben gets more towels from the supply room', 'Ben waits, then points to the “I need more towels” button on Luis’s speech app and to Mr. Okafor', 'Ben tells Mr. Okafor that Luis needs towels'],
+              answer: 1,
+              explain: 'Letting a coworker know when supplies run out is one of Luis’s goals. A saved phrase lets him tell Mr. Okafor himself.',
+            },
+            {
+              id: 'm6-who-q3',
+              prompt: 'At the café, Rosa asks Ben, “Would Maya want to learn how to work the fry station?”',
+              options: ['Ben answers, since he knows what Maya likes', 'Ben says, “Maya’s right here. Ask her.”', 'Ben says he will check and get back to Rosa'],
+              answer: 1,
+              explain: 'What Maya wants to learn is Maya’s choice. Redirecting to her keeps the conversation between coworkers.',
+            },
+          ] },
+        },
+        {
+          id: 'm6-aac',
+          kind: 'Learn',
+          title: 'AAC at work',
+          lead: 'A student who uses AAC needs the same direct connection with coworkers as any other worker.',
+          blocks: [
+            { type: 'cards', items: [
+              { title: 'Do', tone: 'yellow', items: ['Keep the device charged, on, and within reach during work', 'With the student and their team, add the words this job needs, such as “Which room is next?” or “I need more towels.”', 'Show coworkers how to wait for the student’s message', 'Encourage coworkers to talk to the student directly'] },
+              { title: 'Never', tone: 'coral', items: ['Take the device away, even for a moment, as a consequence', 'Finish the student’s message for them', 'Change the student’s words or settings without the student and their team', 'Treat a slow message as a sign the student doesn’t understand'] },
+            ] },
+            { type: 'coach', kind: 'trap', html: 'Luis types “tired” on his speech app. Before Luis can add anything, Ben tells Mr. Okafor, “He means he needs a break.” Luis meant his arm was tired from spraying. Ben guessed, and the guess became Luis’s message.' },
+          ],
+        },
+        {
+          id: 'm6-teach',
+          kind: 'Learn',
+          title: 'Teach self-advocacy and social communication like any task',
+          lead: 'These are job skills. Explain, model, rehearse, and give feedback, then practice in the real setting.',
+          blocks: [
+            { type: 'table', head: ['Skill', 'At work it sounds like'], rows: [
+              ['<strong>Asking for clarification</strong>', '“Can you show me which shelf comes next?”'],
+              ['<strong>Asking for help</strong>', '“I can’t reach the top shelf. Can you help?”'],
+              ['<strong>Requesting a break or accommodation</strong>', '“It’s loud here. Can I wear my headphones?”'],
+              ['<strong>Reporting something broken</strong>', '“The price gun isn’t working. Is there another one?”'],
+              ['<strong>Responding to feedback</strong>', '“Okay. I’ll fold them smaller next time.”'],
+              ['<strong>Everyday social talk</strong>', 'Greeting coworkers, saying thanks, and telling the supervisor when running late'],
+            ] },
+            { type: 'list', items: [
+              '<strong>Keep it short:</strong> short enough for one saved AAC message or one script card.',
+              '<strong>Vary the practice:</strong> different people, different wording, and unexpected changes. A skill practiced one way often doesn’t carry over.',
+              '<strong>Check it at work:</strong> success in rehearsal doesn’t guarantee success on the job.',
+            ] },
+          ],
+        },
+        {
+          id: 'm6-requests',
+          kind: 'Try it',
+          title: 'Practice: write workplace requests',
+          lead: 'Imagine a student who uses a picture-based speech app at a custodial job. Write a short request the student could save as one message for each need.',
+          activity: {
+            type: 'write',
+            items: [
+              { id: 'm6-req-clarify', prompt: 'Ask a coworker to clarify a task' },
+              { id: 'm6-req-break', prompt: 'Request a scheduled break' },
+              { id: 'm6-req-help', prompt: 'Ask a coworker for help with something the student can’t do alone' },
+            ],
+            model: [
+              { type: 'list', ordered: true, items: [
+                '“Which room is next?” or “Can you show me?”',
+                '“It’s 2:00. Break time. Back at 2:15.”',
+                '“Can you help me move this table?”',
+              ] },
+              { type: 'p', html: 'Your wording may differ. Check that each one is short, specific, and directed to a person at work, not to the coach.' },
+            ],
+          },
+        },
+        {
+          id: 'm6-interpret',
+          kind: 'Apply it',
+          title: 'Apply it: “What does his message mean?”',
+          lead: 'Write what should happen first, and when, if ever, the coach should interpret.',
+          blocks: [
+            { type: 'scenario', html: 'Luis shows Mr. Okafor a message on his speech app. Mr. Okafor turns to Ben and asks, “What does that mean?” Luis is standing right there.' },
+          ],
+          activity: {
+            type: 'write',
+            items: [
+              { id: 'm6-interpret-first', prompt: 'What should Ben do first? When, if ever, should Ben interpret?' },
+            ],
+            model: [
+              { type: 'list', ordered: true, items: [
+                'Ben turns toward Luis and gives him time to repeat or add to the message.',
+                'If Luis wants help, Ben asks him first: “Do you want me to explain?”',
+                'Ben shares only what Luis wants shared, in Luis’s words as much as possible.',
+                'Afterward, Ben and Luis think about adding a saved message that makes the meaning clear next time.',
+              ] },
+            ],
+          },
+        },
+        {
+          id: 'm6-natural',
+          kind: 'Learn',
+          title: 'Natural supports that last',
+          lead: 'A natural support is ordinary, can keep going without you, and works for both the student and the workplace.',
+          blocks: [
+            { type: 'cards', items: [
+              { title: 'A natural support', tone: 'yellow', items: ['Rosa shows Maya a new café task, the way she would for any new worker', 'Carla gives Maya feedback directly', 'Mr. Okafor checks Luis’s finished rooms, as he does for all the custodial staff'] },
+              { title: 'Not a natural support', tone: 'coral', items: ['A coworker becomes an unpaid job coach without agreeing to it', 'The workplace sends every question to the coach', 'Help that ends the day the coach leaves'] },
+            ] },
+            { type: 'list', ordered: true, items: [
+              '<strong>Ask:</strong> who already does this for other workers?',
+              '<strong>Agree:</strong> check with the supervisor and the coworker before anyone takes on a role.',
+              '<strong>Show:</strong> briefly show the coworker the student’s support, such as Luis’s picture sequence or saved phrases.',
+              '<strong>Step back:</strong> let the coworker and student work it out, and check in later.',
+            ] },
+            { type: 'coach', kind: 'tip', html: 'On the first day, introduce the student to coworkers, then let them talk. Every conversation you aren’t part of is a support that will last.' },
+          ],
+        },
+        {
+          id: 'm6-natural-pick',
+          kind: 'Try it',
+          title: 'Practice: natural support or not?',
+          lead: 'Decide whether each one is a natural support that will last.',
+          activity: { type: 'choice', items: [
+            {
+              id: 'm6-nat-q1',
+              prompt: 'Carla adds Maya to the team’s group text for schedule changes, like everyone else in her department.',
+              options: ['Natural support', 'Not a natural support'],
+              answer: 0,
+              explain: 'It’s ordinary, every worker gets it, and it keeps going without the coach.',
+            },
+            {
+              id: 'm6-nat-q2',
+              prompt: 'Ben asks a coworker to remind Luis of every step, every shift, after Ben stops coming.',
+              options: ['Natural support', 'Not a natural support'],
+              answer: 1,
+              explain: 'That hands Ben’s prompting to a coworker who didn’t agree to it. Luis’s picture sequence should carry the steps.',
+            },
+            {
+              id: 'm6-nat-q3',
+              prompt: 'Rosa and Maya agree that Maya will tell Rosa when the dish room is closed, the same way the other dish workers do.',
+              options: ['Natural support', 'Not a natural support'],
+              answer: 0,
+              explain: 'It’s the café’s normal routine, both agreed, and it connects Maya with her coworker.',
+            },
+          ] },
+        },
+        {
+          id: 'm6-two-students',
+          kind: 'See it',
+          title: 'Same skill, two students: asking a coworker',
+          lead: 'Both students learn to ask a coworker directly. How they prepare is different.',
+          blocks: [
+            { type: 'twoStudents',
+              maya: 'Maya rehearses one question with Ben before her shift: “Can you show me which shelf comes next?” She asks Carla in her own words. After a few weeks she asks without rehearsing. At the café, she uses the same skill with a new question for Rosa: “Where do the clean cups go?”',
+              luis: 'Luis and Ben save phrases on his speech app, like “Which room is next?” and “I need more towels.” Ben shows Mr. Okafor how to wait for the message. Luis practices with Mr. Okafor and two other coworkers.',
+              same: 'The question goes to the coworker, not the coach. What changes is how the student prepares and which tool carries the words.' },
+          ],
+        },
+        {
+          id: 'm6-checkpoint',
+          kind: 'Checkpoint',
+          title: 'Module checkpoint',
+          lead: 'Answer each question. Your first answer is saved, and the explanation appears right away. The checkpoint counts for completion, not a score.',
+          activity: { type: 'checkpoint', items: [
+            {
+              id: 'm6-cp-aac',
+              prompt: 'Whose voice is a student’s AAC?',
+              options: ['The coach’s', 'The student’s', 'The family’s', 'Whoever programmed it'],
+              answer: 1,
+              explain: 'AAC is the student’s voice. Keep it with them, never take it away, and never speak over it.',
+            },
+            {
+              id: 'm6-cp-first',
+              prompt: 'A coworker asks you a question that is really for the student. What do you do first?',
+              options: ['Answer it to save time', 'Pause and redirect the question to the student', 'Tell the coworker to ask the supervisor', 'Answer, then tell the student what you said'],
+              answer: 1,
+              explain: 'Pause, check, prepare, connect. The student answers directly, with support only if they need it.',
+            },
+            {
+              id: 'm6-cp-interpret',
+              prompt: 'When may you interpret a student’s message for someone else?',
+              options: ['Whenever it’s faster', 'When the student wants help, and only what the student wants shared', 'Never, under any circumstances', 'When the coworker asks you to'],
+              answer: 1,
+              explain: 'Ask the student first. Share only what they want shared, in their words as much as possible.',
+            },
+            {
+              id: 'm6-cp-natural',
+              prompt: 'What makes a natural support last?',
+              options: ['A coworker agrees to prompt every step', 'It’s ordinary, acceptable to the student and workplace, and keeps going without the coach', 'The coach checks on it every day', 'It costs nothing'],
+              answer: 1,
+              explain: 'A natural support is the kind of help any worker gets. It doesn’t depend on you being there.',
+            },
+            {
+              id: 'm6-cp-vary',
+              prompt: 'Why practice a workplace request with different people and different wording?',
+              options: ['To fill time at the start of a shift', 'A skill practiced one way often doesn’t carry over to real work', 'So the student memorizes one script', 'It isn’t needed once the student can say it once'],
+              answer: 1,
+              explain: 'Varied practice helps the student use the skill with real coworkers on a real day.',
+            },
+          ] },
+        },
+        {
+          id: 'm6-questions',
+          kind: 'Your questions',
+          title: 'What questions do you still have?',
+          lead: 'Your supervisor reads these and will follow up with you. Write a question, or check the box if you have none right now. One is required to finish the module.',
+          activity: { type: 'questions', items: [
+            { id: 'm6-questions-q', prompt: 'Your questions about Module 6' },
+          ] },
+        },
+        {
+          id: 'm6-job-site',
+          kind: 'Job-site action',
+          title: 'Job-site action',
+          lead: 'Do one of these, then come back and record it. You can finish the module now and record this later.',
+          blocks: [
+            { type: 'cards', items: [
+              { title: 'At your next site visit', tone: 'yellow', items: ['Notice one question that comes to you but belongs to the student. Redirect it, and plan one communication routine the student can use directly with a coworker or supervisor.'] },
+              { title: 'Or, from past practice', tone: 'gray', items: ['Describe a time a student communicated directly with a coworker or supervisor: what the student said or showed, what support they used, and what the coach did or didn’t do.'] },
+            ] },
+          ],
+          activity: { type: 'action', id: 'm6-action', prompt: 'Do one: notice one question that comes to you but belongs to the student. Redirect it, and plan one communication routine the student can use directly with a coworker or supervisor. Or: describe a time a student communicated directly with a coworker or supervisor: what the student said or showed, what support they used, and what the coach did or didn’t do.' },
+        },
+      ],
+    },
+    {
+      id: 'm7',
+      label: 'Module 7',
+      title: 'Observation, data, and positive problem-solving',
+      time: '35 to 40 minutes',
+      learn: 'Record what you see and use it to decide what to change',
+      question: 'Could someone who wasn’t there understand what happened and what to do next?',
+      art: 'promptData',
+      outcomes: [
+        'Record observable facts without labels, guesses about motive, or judgment.',
+        'Use quantitative data (counts) and qualitative data (notes) together, and measure progress against the Workplace Standard.',
+        'Document strengths and successful strategies with the same care as concerns.',
+        'Treat a difficulty as information and problem-solve it positively.',
+        'Compare baseline and trial information to decide whether to keep, revise, replace, or discontinue a support.',
+      ],
+      screens: [
+        {
+          id: 'm7-goals',
+          kind: 'Learn',
+          title: 'What you will be able to do',
+          lead: 'Combine numbers and respectful notes to decide what to keep, change, or look into. By the end of this module you will be able to:',
+          blocks: [
+            { type: 'outcomes' },
+            { type: 'callout', tone: 'coral', html: '<strong>Why it matters:</strong> without data, “doing better” is just a feeling, and no one can plan from a feeling.' },
+            { type: 'callout', tone: 'yellow', html: '<strong>Both kinds of data matter equally.</strong> The numbers and scores (quantitative data) are helpful. Your notes (qualitative data) give those numbers context and meaning.' },
+          ],
+        },
+        {
+          id: 'm7-terms',
+          kind: 'Learn',
+          title: 'Plain-language definitions',
+          lead: 'Good decisions start with good notes.',
+          blocks: [
+            { type: 'table', head: ['Term', 'What it means'], rows: [
+              ['<strong>Observation</strong>', 'What you saw or heard, stated so that anyone who was there would agree'],
+              ['<strong>Interpretation</strong>', 'A guess about why something happened, such as “unmotivated” or “frustrated.” Leave it out, or label it clearly as a guess.'],
+              ['<strong>Quantitative data</strong>', 'Counts, numbers, and rating scales: prompts, steps done independently, errors, time, how often something happened, or a score on a rubric'],
+              ['<strong>Qualitative data</strong>', 'Your notes: observable details that give the numbers context and meaning, such as the setting, what came before and after, the strategy the student used, and what the student said or showed'],
+              ['<strong>Baseline and trial</strong>', 'Baseline is where the student starts: the first data you collect on a task, such as in the first days of a new job, or before a new support begins. Trial data shows how the student does after a change. Comparing the two shows whether the change helped.'],
+            ] },
+            { type: 'callout', tone: 'gray', html: '<strong>Example:</strong> on Luis’s first day, Ben asked him to do the break room reset and recorded which steps he did on his own. That first record is Luis’s baseline. The same day, Ben started teaching the steps Luis couldn’t do yet, and kept recording. Every later record is compared with the baseline.' },
+          ],
+        },
+        {
+          id: 'm7-two-kinds',
+          kind: 'Learn',
+          title: 'Two kinds of data, equally important',
+          lead: 'Quantitative data shows what changed. Qualitative data explains how and why, and gives the numbers meaning. You need both.',
+          blocks: [
+            { type: 'cards', items: [
+              { title: 'Quantitative data (counts and scores)', tone: 'yellow', items: ['Number and level of prompts', 'Scores on a rating scale, such as your class’s data form', 'Steps done independently', 'Errors, or quality checks met', 'Time to start and time to finish', 'How often something happened, or how long it lasted', 'Safety steps followed'] },
+              { title: 'Qualitative data (notes)', tone: 'gray', items: ['The natural cue the student noticed', 'The strategy the student chose', 'What happened just before a success or a difficulty', 'What the student said, selected, or showed', 'How the student recovered or asked for help', 'Feedback from the workplace, as an event: “Carla said the shelf was ready.”'] },
+            ] },
+            { type: 'coach', kind: 'tip', html: 'Counts alone can mislead. Five prompts on a day with a new delivery means something different from five prompts on a quiet day. Write the note that explains the number.' },
+          ],
+        },
+        {
+          id: 'm7-labels',
+          kind: 'Learn',
+          title: 'From label to observation',
+          lead: 'Replace a label with what you saw, the setting, and what happened next.',
+          blocks: [
+            { type: 'table', head: ['Label', 'Observable note'], rows: [
+              ['“Maya was careless.”', 'Two price tags faced the wrong way. Maya fixed both after checking the photo on her checklist app.'],
+              ['“Luis had a great attitude.”', 'Luis greeted two coworkers on his speech app and asked Mr. Okafor, “Which room is next?”'],
+              ['“Luis refused to work.”', 'Luis left the break room after he heard the floor scrubber start in the hallway, and came back when it stopped.'],
+              ['“Good day.”', 'Maya stocked 8 of 10 sections with one gesture prompt.'],
+              ['“Maya was helpful.”', 'A customer asked Maya where the rice was. Maya walked the customer to aisle 7, pointed to the shelf, and went back to stocking aisle 5.'],
+              ['“Luis worked hard.”', 'Luis finished all nine steps of the break room reset with one gesture prompt. Then he tapped “What’s next?” on his speech app and showed Mr. Okafor.'],
+              ['“Maya was rude to a customer.”', 'A customer asked Maya where the pasta was. Maya said, “Not my aisle,” and kept stocking.'],
+              ['“Luis was off task.”', 'Luis stopped wiping after table 3 and watched a coworker vacuum for about two minutes. He went back to wiping after he looked at his picture sequence.'],
+              ['“Maya was slow today.”', 'Maya stocked aisle 5 in 34 minutes. Carla expects it to be completed in about 25. A delivery cart blocked the aisle for 6 of those minutes.'],
+              ['“Luis was confused.”', 'Luis stood at the conference room door for about a minute, then tapped “Which room is next?” on his speech app.'],
+              ['“Maya was unprofessional.”', 'Maya read personal texts on her phone twice while stocking, for about a minute each time.'],
+            ] },
+            { type: 'coach', kind: 'tip', html: 'It’s easy to remember to write down problems. Write down what went well with the same detail. Strengths show what to keep doing and what the student is ready for next.' },
+            { type: 'callout', tone: 'coral', html: 'A label hides what really happened: the setting, the support, and how the student responded. Without that, the team can’t tell what to teach or change, and it can’t help the student move toward independence.' },
+          ],
+        },
+        {
+          id: 'm7-observable',
+          kind: 'Try it',
+          title: 'Practice: observation or interpretation?',
+          lead: 'Decide whether each note is an observation or an interpretation.',
+          activity: { type: 'choice', items: [
+            {
+              id: 'm7-obs-q1',
+              prompt: '“Luis was frustrated during the room reset.”',
+              options: ['Observation', 'Interpretation'],
+              answer: 1,
+              explain: '“Frustrated” is a guess about how Luis felt. Write what he did and said instead, such as “Luis tapped ‘stop’ and pushed the cart away.”',
+            },
+            {
+              id: 'm7-obs-q2',
+              prompt: '“Luis tapped ‘I need more towels’ on his speech app and showed Mr. Okafor, without a prompt.”',
+              options: ['Observation', 'Interpretation'],
+              answer: 0,
+              explain: 'Anyone watching would agree on what happened. It also records a strength: Luis told a coworker himself.',
+            },
+            {
+              id: 'm7-obs-q3',
+              prompt: '“Maya didn’t want to help the customer.”',
+              options: ['Observation', 'Interpretation'],
+              answer: 1,
+              explain: 'What Maya wanted is a guess. Write what happened instead: “A customer asked Maya for help. Maya looked at the floor and kept stocking.”',
+            },
+            {
+              id: 'm7-obs-q4',
+              prompt: '“Maya stocked 4 of 6 sections before her break at 10:30.”',
+              options: ['Observation', 'Interpretation'],
+              answer: 0,
+              explain: 'It’s a count with a time, and anyone could check it.',
+            },
+          ] },
+        },
+        {
+          id: 'm7-strength-concern',
+          kind: 'See it',
+          title: 'Strength notes and concern notes',
+          lead: 'Write strengths with the same care as concerns. Both tell you what to do next.',
+          blocks: [
+            { type: 'cards', items: [
+              { title: 'Strength note', tone: 'yellow', items: ['“Maya checked her checklist app, found a mislabeled price tag, told Carla without a prompt, and went back to stocking after a customer asked her for help.”'] },
+              { title: 'Concern note', tone: 'coral', items: ['“During the 20-minute break room reset, Luis left the room twice after he heard the floor scrubber start in the hallway. He came back after about two minutes each time and finished the last two tables with one gesture prompt.”'] },
+            ] },
+            { type: 'list', items: [
+              'The strength note shows a strategy that works and how Maya recovered from an interruption.',
+              'The concern note gives the setting, how often, the support, and the recovery, without guessing at a motive.',
+              'Together with the numbers, both notes explain what changed and whether a decision is needed.',
+            ] },
+          ],
+        },
+        {
+          id: 'm7-five-parts',
+          kind: 'Learn',
+          title: 'A useful note has five parts',
+          lead: 'Write notes another coach could act on tomorrow.',
+          blocks: [
+            { type: 'list', ordered: true, items: [
+              '<strong>Context:</strong> the task, time, setting, and natural cue',
+              '<strong>Response:</strong> what the student did',
+              '<strong>Support:</strong> the prompt or support used, and when',
+              '<strong>Result:</strong> completion, quality, pace, and safety',
+              '<strong>Next decision:</strong> continue, teach, accommodate, fade, consult, or collect more information',
+            ] },
+            { type: 'scenario', html: '“During the 30-minute aisle 5 stocking task on Tuesday morning, Maya stocked 8 of 10 sections using her checklist app. She needed one gesture prompt to restart after a customer interruption. Labels faced out in 7 sections. Next: keep the checklist, wait longer before the gesture, and count how often she restarts on her own.”' },
+          ],
+        },
+        {
+          id: 'm7-standard',
+          kind: 'Learn',
+          title: 'Measure against the Workplace Standard',
+          lead: 'Your notes are the evidence for how close the student is to the Workplace Standard.',
+          blocks: [
+            { type: 'table', head: ['Part of the standard', 'What to record'], rows: [
+              ['<strong>Completion</strong>', 'Steps or sections finished, and whether the whole task was done'],
+              ['<strong>Quality and safety</strong>', 'Errors, quality checks met, and safety steps followed'],
+              ['<strong>Pace</strong>', 'Time to finish, compared with what the workplace expects'],
+              ['<strong>Independence</strong>', 'Steps started on their own, and the number and level of prompts'],
+              ['<strong>Soft skills</strong>', 'Observable events: arrived on time, asked Carla for help, used feedback on the next try'],
+            ] },
+            { type: 'callout', tone: 'yellow', html: 'Accuracy before speed. Record quality from the start, and start tracking pace once the steps are right.' },
+            { type: 'coach', kind: 'tip', html: 'When it’s time to score the student on your class’s data form, your notes are the evidence behind each score. Write them as if you’ll need to explain the score, because you might.' },
+          ],
+        },
+        {
+          id: 'm7-forms',
+          kind: 'Learn',
+          title: 'Our program’s data forms',
+          lead: 'Your notes feed the data form your class uses. Your supervisor will show you which one is yours and where to find it.',
+          blocks: [
+            { type: 'table', head: ['Class', 'Form', 'How often'], rows: [
+              ['<strong>Most classes</strong>', 'Employment Skills Rubric (a Google Form). Sign in with your district account to open it.', 'Once a week. It summarizes the student’s overall performance across all the days worked.'],
+              ['<strong>Project Life</strong>', 'Job Report Task Scoring Detail and Employment Skills Scoring Rubric', 'Daily scores and notes, averaged across the week for a final score'],
+            ] },
+            { type: 'list', items: [
+              '<strong>Job Report Task Scoring Detail:</strong> a score from 0 to 10 for each task, from not attempting the task to meeting the employer’s standard with no support. The scores follow the same path as Module 3: starts the task, completes it, meets quality, meets pace, works independently.',
+              '<strong>Employment Skills Scoring Rubric:</strong> a score from 0 to 10 for each of the six soft skills in the Workplace Standard.',
+            ] },
+            { type: 'coach', kind: 'tip', html: 'A weekly score is only as good as your daily notes. Write notes every day the student works, so the score reflects the whole week, not just the last day you remember.' },
+          ],
+        },
+        {
+          id: 'm7-scoring',
+          kind: 'Learn',
+          title: 'Scoring consistently, and what a score means',
+          lead: 'A score is only useful if it means the same thing every time, no matter who gives it.',
+          blocks: [
+            { type: 'cards', items: [
+              { title: 'Be consistent', tone: 'yellow', items: ['Base the score on what you saw and wrote down, using the rubric’s descriptions', 'Score the same way for every student, every time', 'Compare each student with the Workplace Standard, not with other students, even students doing the same job'] },
+              { title: 'A low score is information', tone: 'gray', items: ['It isn’t a bad thing or a judgment of the student', 'It shows where the student needs more support, and what to teach next', 'Scores rise as the student learns. A low score on a new task is expected.', 'Don’t raise a score to be kind. It hides what the student needs.'] },
+            ] },
+            { type: 'coach', kind: 'trap', html: 'Ben scores Luis high on the room reset because Luis worked so hard, even though Luis still needed prompts on four steps. The score says Luis is nearly independent, so no one plans teaching for those four steps.' },
+          ],
+        },
+        {
+          id: 'm7-records',
+          kind: 'Learn',
+          title: 'Notes other people will read',
+          lead: 'Supervisors, coordinators, the student, and the family may all read what you write.',
+          blocks: [
+            { type: 'list', items: [
+              '<strong>Write it as if the student is reading it,</strong> because they may be.',
+              '<strong>Leave out</strong> diagnoses, guesses about motive, and private details about the workplace or other workers.',
+              '<strong>Write it the same day,</strong> while the details are clear.',
+              '<strong>Keep it where the program says,</strong> and share it only with people on the student’s team.',
+            ] },
+            { type: 'callout', tone: 'gray', html: 'In this course, use initials or fictional examples only.' },
+          ],
+        },
+        {
+          id: 'm7-rewrite',
+          kind: 'Try it',
+          title: 'Practice: rewrite judgments as observations',
+          lead: 'Rewrite each note using the five parts. Invent reasonable details where you need them, and use initials only.',
+          activity: {
+            type: 'write',
+            items: [
+              { id: 'm7-rw-lazy', prompt: '“She was lazy during folding.”' },
+              { id: 'm7-rw-great', prompt: '“He did great today.”' },
+              { id: 'm7-rw-meltdown', prompt: '“They had a meltdown at lunch.”' },
+            ],
+            model: [
+              { type: 'list', ordered: true, items: [
+                '“During 30 minutes of towel folding, K. folded 12 towels, then stopped and sat for 5 minutes. After one verbal check-in, K. folded 6 more. Next: ask K. about the task length and try a planned break.”',
+                '“R. stocked 4 shelves with labels facing out and asked the supervisor for the next task without a prompt. Next: begin fading the coach check-in.”',
+                '“When the lunch line got loud, L. covered both ears and left. L. came back after 4 minutes in the hallway. Next: ask L. what would help, and review the plan with the team.”',
+              ] },
+              { type: 'p', html: 'Check yours: no label or motive remains, and each note ends with a next decision.' },
+            ],
+          },
+        },
+        {
+          id: 'm7-problem-solving',
+          kind: 'See it',
+          title: 'Worked example: positive problem-solving',
+          lead: 'A difficulty is information about the setting, communication, a skill, or access. Treat Luis’s concern note that way.',
+          blocks: [
+            { type: 'predict', prompt: 'Luis left the break room twice after he heard the floor scrubber start. What would you do first?',
+              options: ['Tell Luis that leaving the room isn’t allowed', 'Describe what happened and look for a pattern', 'Take Luis off the break room'],
+              responses: [
+                'That treats the event as a rule problem before anyone knows why it happened, and Luis may leave again. See what Dana did.',
+                'That’s what Dana did. A clear description and a pattern point to the barrier, and the barrier points to the support.',
+                'That removes Luis from real work and doesn’t teach him what to do when it’s loud. See what Dana did instead.',
+              ] },
+            { type: 'table', head: ['Step', 'What Dana and Luis did'], rows: [
+              ['<strong>Describe</strong>', 'Dana wrote the concern note: when, where, how often, the support, and how Luis recovered.'],
+              ['<strong>Check</strong>', 'It happened only on Tuesdays and Thursdays at about 10:15, when the scrubber runs. Dana asked Luis. He tapped “Loud” on his speech app and covered his ears. His headphones were in his bag.'],
+              ['<strong>Support</strong>', 'Luis chose to put on his headphones before he starts the break room on those days. He and Dana saved “Too loud. Break please.” on his speech app for Mr. Okafor.'],
+              ['<strong>Review</strong>', 'Over the next four resets, Luis left the room once, after he told Mr. Okafor he needed a break, and he finished every reset.'],
+            ] },
+            { type: 'callout', tone: 'coral', html: 'Follow the student’s individualized plan and the program’s procedures. Don’t invent consequences, and don’t make compliance the only goal.' },
+          ],
+        },
+        {
+          id: 'm7-trial-data',
+          kind: 'See it',
+          title: 'Reading baseline and trial data',
+          lead: 'Maya loses her place in aisle 5 when customers interrupt. She chose to try a shelf map in her checklist app, where she checks off each section. Carla expects the aisle to be completed in about 25 minutes.',
+          blocks: [
+            { type: 'table', head: ['Day', 'Phase', 'Verbal prompts', 'Minutes', 'Sections with labels facing out'], rows: [
+              ['1', 'Baseline', '6', '28', '8 of 10'],
+              ['2', 'Baseline', '7', '30', '9 of 10'],
+              ['3', 'Baseline', '6', '29', '8 of 10'],
+              ['4', 'Trial', '5', '32', '10 of 10'],
+              ['5', 'Trial', '4', '31', '10 of 10'],
+              ['6', 'Trial', '3', '30', '10 of 10'],
+              ['7', 'Trial', '2', '28', '10 of 10'],
+              ['8', 'Trial', '2', '27', '10 of 10'],
+            ] },
+            { type: 'list', items: [
+              '<strong>Prompts:</strong> 6 or 7 at baseline, falling to 2 during the trial.',
+              '<strong>Quality:</strong> every section met the standard during the trial.',
+              '<strong>Pace:</strong> slower at first while she learned the map, then back to baseline and improving. Still above Carla’s 25 minutes.',
+              '<strong>Maya’s feedback:</strong> “When a customer asks me something, I can find my spot again on the map.”',
+            ] },
+          ],
+        },
+        {
+          id: 'm7-decide',
+          kind: 'Learn',
+          title: 'Deciding about an accommodation',
+          lead: 'Maya’s shelf map is an accommodation. It changes how she does the task, not the standard she meets. Data is how the team decides whether to keep it.',
+          blocks: [
+            { type: 'p', html: 'In Module 2 you learned the support trial loop: identify the barrier, explore options, let the student choose, try the support, collect data, and decide. The baseline and trial data on the last screen is the <strong>Collect</strong> step. This screen is the <strong>Decide</strong> step.' },
+            { type: 'p', html: 'Compare baseline and trial data, and include the student’s view and safety. Then choose one of four decisions:' },
+            { type: 'table', head: ['Decision', 'When the evidence shows'], rows: [
+              ['<strong>Keep</strong>', 'Performance improved or held, quality and safety are met, and the student wants to continue'],
+              ['<strong>Revise</strong>', 'Some improvement, but part of the support isn’t working, such as where it is, its size, or its timing'],
+              ['<strong>Replace</strong>', 'No improvement, or the student doesn’t want it, and another option fits the barrier'],
+              ['<strong>Discontinue</strong>', 'The barrier is gone, the skill is independent, or the support creates a new problem'],
+            ] },
+          ],
+        },
+        {
+          id: 'm7-apply',
+          kind: 'Apply it',
+          title: 'Apply it: decide about Maya’s shelf map',
+          lead: 'Use the data from the screen before last. Write your decision and your reasons.',
+          blocks: [
+            { type: 'scenario', html: 'Prompts dropped from about 6 to 2. Quality met the standard every day of the trial. Time rose at first and is now 27 minutes, against Carla’s 25. Maya says the map helps her find her spot again after she helps a customer.' },
+          ],
+          activity: {
+            type: 'write',
+            items: [
+              { id: 'm7-apply-decision', prompt: 'Keep, revise, replace, or discontinue? What will you watch next?' },
+            ],
+            model: [
+              { type: 'list', items: [
+                '<strong>Keep the shelf map.</strong> Prompts dropped, quality met the standard, and Maya’s feedback is positive.',
+                '<strong>Watch pace.</strong> Time is falling as the routine gets familiar. If it stalls above 25 minutes, revise the map’s layout with Maya.',
+                '<strong>Watch quality and safety</strong> to be sure both hold as prompts fade.',
+                '<strong>Plan the next fade:</strong> wait longer before the remaining two prompts, and count how often Maya restarts on her own.',
+              ] },
+            ],
+          },
+        },
+        {
+          id: 'm7-two-students',
+          kind: 'See it',
+          title: 'Same skill, two students: collecting data',
+          lead: 'Both students’ progress is measured against the Workplace Standard. What you record, and how often, fits the student.',
+          blocks: [
+            { type: 'twoStudents',
+              maya: 'Maya is close to the standard, so Ben does a quick accuracy and time check once a week: sections stocked, labels facing out, and minutes. Maya checks her own sections against the shelf map, and Ben compares his count with hers.',
+              luis: 'Luis is still learning several steps, so Ben records the prompt level for each step of the room reset, every time. The record shows which steps are ready to fade and which still need teaching.',
+              same: 'Data drives the next decision for both. How much you record, and how often, depends on how close the student is to the standard.' },
+          ],
+        },
+        {
+          id: 'm7-checkpoint',
+          kind: 'Checkpoint',
+          title: 'Module checkpoint',
+          lead: 'Answer each question. Your first answer is saved, and the explanation appears right away. The checkpoint counts for completion, not a score.',
+          activity: { type: 'checkpoint', items: [
+            {
+              id: 'm7-cp-observable',
+              prompt: 'Which note is an observation?',
+              options: ['“He was lazy today.”', '“She seemed upset about the schedule.”', '“He wiped 6 of 8 tables before break, with two gesture prompts.”', '“She had a good attitude.”'],
+              answer: 2,
+              explain: 'It says what happened, with counts and the support used. Anyone who was there would agree.',
+            },
+            {
+              id: 'm7-cp-counts',
+              prompt: 'What can quantitative data (counts) miss?',
+              options: ['How many prompts were used', 'The setting, the student’s feedback, and how a success or difficulty happened', 'How long the task took', 'How many errors there were'],
+              answer: 1,
+              explain: 'Quantitative data shows what changed. Qualitative data, your notes, explains how and why and gives the numbers meaning.',
+            },
+            {
+              id: 'm7-cp-strengths',
+              prompt: 'Why record strengths as carefully as concerns?',
+              options: ['To make the student feel good', 'Strengths show which strategies work and how the student recovers, which guides the plan', 'So the report is longer', 'Strengths don’t need to be recorded'],
+              answer: 1,
+              explain: 'A strength note tells you what to keep doing, and it gives a fair picture of the student.',
+            },
+            {
+              id: 'm7-cp-parts',
+              prompt: 'Which list has the five parts of a useful note?',
+              options: ['Who, what, when, where, why', 'Context, response, support, result, next decision', 'Strengths, concerns, goals, plan, signature', 'Task, time, prompts, errors, mood'],
+              answer: 1,
+              explain: 'Context, response, support, result, and next decision. Another coach could act on that note tomorrow.',
+            },
+            {
+              id: 'm7-cp-problem',
+              prompt: 'A student leaves the work area several times. What comes first in positive problem-solving?',
+              options: ['A consequence, so it doesn’t happen again', 'Describe what happened and look for a pattern', 'Remove the student from the task', 'Ask the supervisor to change the student’s schedule'],
+              answer: 1,
+              explain: 'Describe, check, support, review. Start with an observable description and look for what the difficulty is telling you.',
+            },
+            {
+              id: 'm7-cp-score',
+              prompt: 'A student scores low on a task they started last week. What does the score tell you?',
+              options: ['The student isn’t trying', 'Where the student needs more support, and what to teach next', 'The placement isn’t working', 'You should score higher next time to encourage them'],
+              answer: 1,
+              explain: 'A low score isn’t a bad thing. It points to what the student is still learning, and it should rise as they learn. Score what you saw, the same way every time.',
+            },
+            {
+              id: 'm7-cp-decision',
+              prompt: 'What should a support decision compare?',
+              options: ['The coach’s impression before and after', 'Baseline and trial performance, plus the student’s feedback, quality, and safety', 'The cost of the support', 'What worked for another student'],
+              answer: 1,
+              explain: 'Compare baseline and trial, and include the student’s view, quality, and safety. Then keep, revise, replace, or discontinue.',
+            },
+          ] },
+        },
+        {
+          id: 'm7-questions',
+          kind: 'Your questions',
+          title: 'What questions do you still have?',
+          lead: 'Your supervisor reads these and will follow up with you. Write a question, or check the box if you have none right now. One is required to finish the module.',
+          activity: { type: 'questions', items: [
+            { id: 'm7-questions-q', prompt: 'Your questions about Module 7' },
+          ] },
+        },
+        {
+          id: 'm7-job-site',
+          kind: 'Job-site action',
+          title: 'Job-site action',
+          lead: 'Do one of these, then come back and record it. You can finish the module now and record this later.',
+          blocks: [
+            { type: 'cards', items: [
+              { title: 'At your next site visit', tone: 'yellow', items: ['Write one strength note and one concern note using only observable facts and the five parts. Use initials only.'] },
+              { title: 'Or, from past practice', tone: 'gray', items: ['Find a note you or another coach wrote that used a label, such as “good day” or “refused.” Rewrite it with the five parts. Use initials only.'] },
+            ] },
+          ],
+          activity: { type: 'action', id: 'm7-action', prompt: 'Do one: write one strength note and one concern note using only observable facts and the five parts. Or: find a note you or another coach wrote that used a label, such as “good day” or “refused,” and rewrite it with the five parts. Use initials only.' },
+        },
+      ],
+    },
+    {
+      id: 'm8',
+      label: 'Module 8',
+      title: 'Safety, workplace judgment, partnership, and dignity of risk',
+      time: '30 to 35 minutes',
+      learn: 'Respond to risk with sound judgment while respecting dignity of risk',
+      question: 'Is this a real danger, or a chance to learn?',
+      art: 'safetyCheck',
+      outcomes: [
+        'Tell ordinary risk, a teachable error, an emerging hazard, and imminent serious harm apart.',
+        'Use the least intrusive action that keeps everyone safe.',
+        'Protect the student’s choices, voice, and dignity while responding to risk.',
+        'Check that a workplace support doesn’t create a new safety problem.',
+        'Know when to stop a task, follow site procedures, document, and tell the team.',
+      ],
+      screens: [
+        {
+          id: 'm8-goals',
+          kind: 'Learn',
+          title: 'What you will be able to do',
+          lead: 'Match your response to the real risk while protecting choice, learning, and respectful partnership. By the end of this module you will be able to:',
+          blocks: [
+            { type: 'outcomes' },
+            { type: 'callout', tone: 'coral', html: '<strong>Why it matters:</strong> removing every risk also removes the chance to learn and the right to choose. Missing a real danger can cause serious harm. Good judgment tells the two apart.' },
+          ],
+        },
+        {
+          id: 'm8-terms',
+          kind: 'Learn',
+          title: 'Plain-language definitions',
+          lead: 'These terms help you decide how quickly and how strongly to act.',
+          blocks: [
+            { type: 'table', head: ['Term', 'What it means'], rows: [
+              ['<strong>Dignity of risk</strong>', 'Every person’s right to make choices, take reasonable risks, and learn from ordinary mistakes'],
+              ['<strong>Ordinary risk</strong>', 'A normal part of working, such as a slower but safe pace or a choice you wouldn’t make'],
+              ['<strong>Teachable error</strong>', 'A mistake with no danger, such as an item on the wrong shelf'],
+              ['<strong>Emerging hazard</strong>', 'A condition that could cause harm if it continues, such as a cart stacked too high'],
+              ['<strong>Imminent serious harm</strong>', 'Real danger right now, such as a hand reaching into a running machine'],
+              ['<strong>Least intrusive action</strong>', 'The smallest step that keeps everyone safe and leaves the student in charge of as much as possible'],
+            ] },
+          ],
+        },
+        {
+          id: 'm8-levels',
+          kind: 'Learn',
+          title: 'Four levels of risk',
+          lead: 'The level of risk decides how quickly and how strongly you act.',
+          blocks: [
+            { type: 'table', head: ['Level', 'Example', 'Coach response'], rows: [
+              ['<strong>Ordinary risk</strong>', 'Maya stocks more slowly than her coworkers. Her work is accurate and safe.', 'Observe. Teach only if the Workplace Standard is affected.'],
+              ['<strong>Teachable error</strong>', 'Maya puts two cans on the wrong shelf.', 'Wait for her to notice. Then use respectful error correction from Module 5.'],
+              ['<strong>Emerging hazard</strong>', 'Luis stacks boxes on his cart so the top box hangs over the edge. The cart hasn’t moved.', 'Pause the task, name the risk, and coach Luis to fix it.'],
+              ['<strong>Imminent serious harm</strong>', 'At the café, Maya reaches into the dish machine while it’s running.', 'Act immediately. Then follow the site’s emergency procedure.'],
+            ] },
+            { type: 'coach', kind: 'tip', html: 'Most of what you see on a shift is ordinary risk or a teachable error. If you treat everything as an emergency, the student learns that every mistake is dangerous, and that you’ll always step in.' },
+          ],
+        },
+        {
+          id: 'm8-framework',
+          kind: 'Learn',
+          title: 'Five questions for a safety decision',
+          lead: 'Work through these in order. In an emergency, act first and think it through afterward.',
+          blocks: [
+            { type: 'list', ordered: true, items: [
+              '<strong>What is happening right now?</strong> Say it as an observable fact, as in Module 7.',
+              '<strong>How serious is the possible harm, and how soon could it happen?</strong>',
+              '<strong>Can the student notice the cue and respond,</strong> with wait time or a planned prompt?',
+              '<strong>What is the least intrusive action</strong> that keeps everyone safe?',
+              '<strong>Once everyone is safe,</strong> what teaching, support, or change to the setting is needed?',
+            ] },
+            { type: 'callout', tone: 'dark', html: 'The answer to question 2 sets your speed. The answer to question 3 tells you whether the student can solve it.' },
+          ],
+        },
+        {
+          id: 'm8-dignity',
+          kind: 'Learn',
+          title: 'What dignity of risk means',
+          lead: 'Respect for choice and protection from serious harm work together.',
+          blocks: [
+            { type: 'cards', items: [
+              { title: 'Dignity of risk means', tone: 'yellow', items: ['The student makes informed choices about their work', 'Ordinary mistakes are chances to learn', 'A slower or different choice isn’t automatically a problem', 'The student helps decide how to reduce risk'] },
+              { title: 'It doesn’t mean', tone: 'coral', items: ['Ignoring real danger', 'Skipping required safety procedures', 'Leaving the student without the information to choose', 'Letting a hazard grow so the student “learns”'] },
+            ] },
+            { type: 'coach', kind: 'say', html: '“It’s your choice. Here’s what might happen with each option.”' },
+          ],
+        },
+        {
+          id: 'm8-worked-example',
+          kind: 'See it',
+          title: 'Worked example: Luis’s cart load',
+          lead: 'Luis has loaded his supply cart. The top box hangs over the edge. He is about to push the cart into the hallway.',
+          blocks: [
+            { type: 'predict', prompt: 'What would you do?',
+              options: ['Restack the cart yourself', 'Let the box fall, so Luis learns', 'Ask Luis to stop, then ask what he notices about the load'],
+              responses: [
+                'The cart is safe, but Luis didn’t notice the problem or fix it, and he’ll stack it the same way tomorrow. See what Ben did.',
+                'Letting a hazard grow isn’t dignity of risk. A falling box could hurt Luis or someone in the hallway. See what Ben did instead.',
+                'That’s what Ben did. Stopping the cart controls the hazard, and the question keeps Luis in charge of solving it.',
+              ] },
+            { type: 'table', head: ['Step', 'What Ben did'], rows: [
+              ['<strong>Fact</strong>', 'The top box hangs over the edge of the cart.'],
+              ['<strong>Level</strong>', 'Emerging hazard. No harm yet, but the box could fall if the cart moves.'],
+              ['<strong>Least intrusive action</strong>', 'Ben says, “Luis, wait.” Then he waits.'],
+              ['<strong>Student fix</strong>', 'Ben asks, “What do you notice about the boxes?” Luis looks, then moves the top box to the bottom shelf.'],
+              ['<strong>Teach</strong>', 'Ben and Luis add a photo of a safe load to Luis’s picture sequence: “Check the cart.”'],
+              ['<strong>Coordinate</strong>', 'Ben tells Mr. Okafor about the new step, so he knows what Luis is checking.'],
+            ] },
+          ],
+        },
+        {
+          id: 'm8-classify',
+          kind: 'Try it',
+          title: 'Practice: name the level of risk',
+          lead: 'Choose the level of risk for each situation. Read the response after each answer.',
+          activity: { type: 'choice', items: [
+            {
+              id: 'm8-level-q1',
+              prompt: 'Maya faces the cereal shelf more slowly than her coworkers. Every label faces out, and the aisle is clear.',
+              options: ['Ordinary risk', 'Teachable error', 'Emerging hazard', 'Imminent serious harm'],
+              answer: 0,
+              explain: 'Slower but accurate and safe work is ordinary. Observe. If pace falls short of the Workplace Standard, build fluency once the steps are solid.',
+            },
+            {
+              id: 'm8-level-q2',
+              prompt: 'Luis sprays cleaner on a break room table right next to an open box of donuts.',
+              options: ['Ordinary risk', 'Teachable error', 'Emerging hazard', 'Imminent serious harm'],
+              answer: 2,
+              explain: 'Spray on food could make someone sick if it continues. Pause the spraying, name the concern, and teach the site’s rule, such as moving food first. Add that step to the task analysis.',
+            },
+            {
+              id: 'm8-level-q3',
+              prompt: 'A coworker is backing a floor scrubber toward Luis. Luis has his headphones on and doesn’t hear it.',
+              options: ['Ordinary risk', 'Teachable error', 'Emerging hazard', 'Imminent serious harm'],
+              answer: 3,
+              explain: 'Act immediately: get the coworker’s and Luis’s attention. Afterward, explain what happened in a way Luis understands, ask his view, and check his headphones plan with Mr. Okafor.',
+            },
+            {
+              id: 'm8-level-q4',
+              prompt: 'Maya puts the clean cups on the wrong shelf at the café.',
+              options: ['Ordinary risk', 'Teachable error', 'Emerging hazard', 'Imminent serious harm'],
+              answer: 1,
+              explain: 'No danger. Wait for Maya to notice the shelf label. If she doesn’t, point to it, and let her move the cups herself.',
+            },
+          ] },
+        },
+        {
+          id: 'm8-after',
+          kind: 'Learn',
+          title: 'After the immediate issue: scan, stabilize, teach, coordinate',
+          lead: 'Safety isn’t finished when the danger stops.',
+          blocks: [
+            { type: 'list', ordered: true, items: [
+              '<strong>Scan:</strong> Notice hazards and the student’s cues early, before they grow.',
+              '<strong>Stabilize:</strong> Use the least intrusive action that controls the risk.',
+              '<strong>Teach:</strong> Explain what happened in a way the student understands. Ask for the student’s view. Add teaching or a support so it doesn’t happen again.',
+              '<strong>Coordinate:</strong> Document what’s required and tell the right people through the program’s channels.',
+            ] },
+            { type: 'callout', tone: 'coral', html: 'Incident reports, injuries, and mandated reporting follow the program’s written procedures. Know them before you coach on your own.' },
+          ],
+        },
+        {
+          id: 'm8-support-safety',
+          kind: 'Learn',
+          title: 'Supports need a safety check too',
+          lead: 'A support that removes one barrier can create a new risk. Check before you start a trial.',
+          blocks: [
+            { type: 'table', head: ['Support', 'What it helps with', 'Safety check'], rows: [
+              ['Luis’s headphones', 'Noise from the floor scrubber', 'Must not block alarms, a coworker’s warning, or Mr. Okafor’s directions'],
+              ['Maya’s phone checklist', 'Remembering the steps', 'Phones may not be allowed near food or on the sales floor'],
+              ['A visual boundary, such as tape on the floor', 'Staying focused at one station', 'Must not block exits, walkways, or customers'],
+              ['A jig or fixture', 'Folding or measuring accurately', 'Must fit the task and have any approval the workplace requires'],
+            ] },
+            { type: 'callout', tone: 'gray', html: 'Ask the workplace before you introduce any support, and include the student in solving any conflict.' },
+          ],
+        },
+        {
+          id: 'm8-phone',
+          kind: 'Apply it',
+          title: 'Apply it: a support the workplace doesn’t allow',
+          lead: 'Write how the team should handle it.',
+          blocks: [
+            { type: 'scenario', html: 'Maya’s checklist app helps her remember the steps for closing the café. Rosa tells Ben that phones aren’t allowed in the food prep area.' },
+          ],
+          activity: {
+            type: 'write',
+            items: [
+              { id: 'm8-phone-team', prompt: 'What should the team confirm, and how does Maya stay part of the decision?' },
+            ],
+            model: [
+              { type: 'list', ordered: true, items: [
+                'Confirm the rule and the reason for it with the café supervisor.',
+                'Ask Maya what the checklist helps her with, and which other options she would try.',
+                'Try an option the café allows, such as a laminated checklist posted by the sink, during real closing shifts.',
+                'Compare Maya’s performance and her feedback, then keep, revise, or replace it.',
+              ] },
+            ],
+          },
+        },
+        {
+          id: 'm8-professional',
+          kind: 'Learn',
+          title: 'Professional judgment on the job',
+          lead: 'You represent the program at every site. These expectations protect the student and the partnership with the workplace.',
+          blocks: [
+            { type: 'cards', items: [
+              { title: 'Privacy', tone: 'yellow', items: ['Student information is protected by FERPA. Share it only with the student’s team.', 'Don’t discuss a student’s disability or records with coworkers. The student decides what to share about themselves.', 'Talk about the student’s work, not their personal life.'] },
+              { title: 'Phones and records', tone: 'gray', items: ['Keep personal phone use to a minimum, and keep your eyes on the student', 'Use the program iPad for notes, photos, and videos', 'If something ends up on your personal phone, transfer it and delete it'] },
+            ] },
+            { type: 'coach', kind: 'tip', html: 'Follow the site’s rules the way any worker would: sign in, wear what the job requires, and take your concerns to the supervisor, not to coworkers.' },
+          ],
+        },
+        {
+          id: 'm8-procedures',
+          kind: 'Try it',
+          title: 'Your program’s safety procedures',
+          lead: 'Find out where each of these is kept, or who to ask. You need these answers before you coach on your own.',
+          blocks: [
+            { type: 'list', items: [
+              'Emergency and injury response at each of your sites',
+              'Incident reporting and mandated reporting',
+              'Physical guidance and practices the program doesn’t allow',
+              'Individualized behavior or crisis plans for your students',
+              'Who to contact when a student is absent or a concern comes up',
+            ] },
+          ],
+          activity: {
+            type: 'write',
+            items: [
+              { id: 'm8-procedures-where', prompt: 'For each procedure, write where it’s kept or who to ask. Write “ask my supervisor” for any you don’t know yet.' },
+            ],
+            model: [
+              { type: 'p', html: 'Your answers will be specific to your program and sites. Check that you have a place or a person for every procedure. Bring any “ask my supervisor” items to your supervisor this week. Your supervisor reads these answers.' },
+            ],
+          },
+        },
+        {
+          id: 'm8-two-students',
+          kind: 'See it',
+          title: 'Same skill, two students: a reasonable risk',
+          lead: 'Both students take on a real risk with a plan. The size of the step fits the student.',
+          blocks: [
+            { type: 'twoStudents',
+              maya: 'Maya wants to carry a full bus tub to the dish room. Dana tells her what could happen and lets her choose. Maya carries it with two hands on a clear path, then decides to make two trips when the tub is heavy. It’s her call.',
+              luis: 'Luis needs a step stool to reach the top shelf of the supply closet. Ben adds a stool check to his picture sequence: open, lock, climb, step down. Ben stands close the first few times, then moves to the doorway. Luis checks the stool himself.',
+              same: 'Both students take a reasonable risk with information and a plan. Neither coach removes the risk, and neither ignores it.' },
+          ],
+        },
+        {
+          id: 'm8-checkpoint',
+          kind: 'Checkpoint',
+          title: 'Module checkpoint',
+          lead: 'Answer each question. Your first answer is saved, and the explanation appears right away. The checkpoint counts for completion, not a score.',
+          activity: { type: 'checkpoint', items: [
+            {
+              id: 'm8-cp-strength',
+              prompt: 'What decides how quickly and strongly you respond to a risk?',
+              options: ['How nervous the coach feels', 'How serious and how soon the harm could be, and whether the student can notice and respond', 'What the coworkers think', 'Whether the student has made this mistake before'],
+              answer: 1,
+              explain: 'Severity and timing set your speed. Whether the student can notice the cue tells you whether they can solve it.',
+            },
+            {
+              id: 'm8-cp-now',
+              prompt: 'When must you step in immediately?',
+              options: ['When the student works more slowly than coworkers', 'When there is real danger of serious harm right now', 'When the student makes any mistake', 'When the student makes a choice you wouldn’t make'],
+              answer: 1,
+              explain: 'Act right away when serious harm is imminent, and follow the site’s emergency procedure.',
+            },
+            {
+              id: 'm8-cp-ordinary',
+              prompt: 'Which of these is not an emergency?',
+              options: ['A hand reaching into a running dish machine', 'A floor scrubber backing toward a student who can’t hear it', 'A student choosing to make two trips instead of one', 'A box about to fall from a moving cart'],
+              answer: 2,
+              explain: 'A slower or different choice is ordinary. Dignity of risk means respecting it.',
+            },
+            {
+              id: 'm8-cp-after',
+              prompt: 'After everyone is safe, what comes next?',
+              options: ['Move on and don’t mention it', 'Explain what happened in a way the student understands, ask their view, document as required, and adjust the plan together', 'Take the task away from the student', 'Tell the coworkers what the student did wrong'],
+              answer: 1,
+              explain: 'Scan, stabilize, teach, coordinate. The student helps decide what changes.',
+            },
+            {
+              id: 'm8-cp-support',
+              prompt: 'Before trying Luis’s headphones in a noisy area, what should you check?',
+              options: ['That they match his uniform', 'That he can still hear alarms, warnings, and directions', 'That coworkers like them', 'Nothing, since they reduce noise'],
+              answer: 1,
+              explain: 'A support can create a new risk. Check it with the workplace before the trial.',
+            },
+          ] },
+        },
+        {
+          id: 'm8-questions',
+          kind: 'Your questions',
+          title: 'What questions do you still have?',
+          lead: 'Your supervisor reads these and will follow up with you. Write a question, or check the box if you have none right now. One is required to finish the module.',
+          activity: { type: 'questions', items: [
+            { id: 'm8-questions-q', prompt: 'Your questions about Module 8' },
+          ] },
+        },
+        {
+          id: 'm8-job-site',
+          kind: 'Job-site action',
+          title: 'Job-site action',
+          lead: 'Do one of these, then come back and record it. You can finish the module now and record this later.',
+          blocks: [
+            { type: 'cards', items: [
+              { title: 'At your next site visit', tone: 'yellow', items: ['Confirm one emergency procedure at the site, and teach or check one safety step the student controls, such as checking a cart load or a step stool.'] },
+              { title: 'Or, from past practice', tone: 'gray', items: ['Describe a time you or another coach responded to a safety concern: the level of risk, the action taken, and how the student was involved afterward.'] },
+            ] },
+          ],
+          activity: { type: 'action', id: 'm8-action', prompt: 'Do one: confirm one emergency procedure at the site, and teach or check one safety step the student controls, such as checking a cart load or a step stool. Or: describe a time you or another coach responded to a safety concern: the level of risk, the action taken, and how the student was involved afterward.' },
+        },
+      ],
+    },
+    {
+      id: 'cap',
+      label: 'Capstone',
+      title: 'Plan, coach, observe, and revise',
+      time: '35 to 45 minutes',
+      learn: 'Put it all together in one coaching plan for one student',
+      question: 'Will my plan build the student’s independence while meeting the Workplace Standard?',
+      art: 'capstonePath',
+      outcomes: [
+        'Build one complete coaching plan for one student, using the whole course.',
+        'Start from the student’s goal and perspective, and describe barriers without labels.',
+        'Connect the task analysis, teaching, prompting, fading, supports, data, safety, and communication in one plan.',
+        'Decide what evidence would lead you to keep, revise, or stop the plan.',
+        'Name one practice to begin, one to reduce, and one question for your supervisor.',
+      ],
+      screens: [
+        {
+          id: 'cap-goals',
+          kind: 'Learn',
+          title: 'How the capstone works',
+          lead: 'You’ll build one coaching plan for one student, one part at a time. By the end you will be able to:',
+          blocks: [
+            { type: 'outcomes' },
+            { type: 'p', html: '<strong>How it works:</strong>' },
+            { type: 'list', items: [
+              'Read the case on the next screen. You can come back to it any time.',
+              'Each part asks for one or two pieces of the plan. Write your answer, then compare it with a model.',
+              'The model is one strong answer, not the only one. Yours can be worded differently and still be strong.',
+              'If yours is missing an idea, the model tells you which module to revisit.',
+            ] },
+            { type: 'callout', tone: 'coral', html: '<strong>Why it matters:</strong> this is where you plan for the day the student no longer needs you.' },
+          ],
+        },
+        {
+          id: 'cap-case',
+          kind: 'See it',
+          title: 'The case: Avery at a clothing store',
+          lead: 'Use this case for every part of the capstone.',
+          blocks: [
+            { type: 'scenario', html: 'Avery, 18, wants to work in retail after graduation. At a clothing store, Avery is learning to recover the sales floor: straightening, folding, and sizing the clothes in six sections. Ms. Patel is the floor supervisor.' },
+            { type: 'list', items: [
+              'Avery finishes the first two sections without help.',
+              'After a customer or coworker interrupts, Avery loses track of the section and looks at the coach.',
+              'Avery waits for the coach to say “Next section” before starting each new one.',
+              'Avery says, “When it’s loud I forget where I was.”',
+              'The store expects neat, correctly sized stacks, a steady pace, clear aisles, and safe use of the step stool.',
+            ] },
+          ],
+        },
+        {
+          id: 'cap-part1',
+          kind: 'Try it',
+          title: 'Part 1: Goal and barrier',
+          lead: 'Start with the student, not the task.',
+          activity: {
+            type: 'write',
+            items: [
+              { id: 'cap-goal', prompt: 'State Avery’s goal and Avery’s own view of what makes the work hard.' },
+              { id: 'cap-barrier', prompt: 'Describe the barrier in observable terms. Don’t use a label or a diagnosis as the explanation.' },
+            ],
+            model: [
+              { type: 'list', items: [
+                '<strong>Goal:</strong> Avery wants a retail job and wants to recover the floor with fewer reminders from the coach.',
+                '<strong>Avery’s view:</strong> noise makes it hard to remember where to restart.',
+                '<strong>Barrier:</strong> after an interruption, Avery looks at the coach and doesn’t start the next section until the coach says “Next section.”',
+              ] },
+              { type: 'p', html: 'Missing an idea? Revisit Module 2 for the student’s view, and Module 7 for observable language.' },
+            ],
+          },
+        },
+        {
+          id: 'cap-part2',
+          kind: 'Try it',
+          title: 'Part 2: Task analysis and the Workplace Standard',
+          lead: 'Break the task down and name what the store expects.',
+          activity: {
+            type: 'write',
+            items: [
+              { id: 'cap-ta', prompt: 'List the major parts of recovering the floor. Name one step that needs smaller steps of its own.' },
+              { id: 'cap-standard', prompt: 'What is the Workplace Standard for this task? What will you do before teaching begins?' },
+            ],
+            model: [
+              { type: 'list', items: [
+                '<strong>Major parts:</strong> get the cart, go to the first section, recover each section, check the work, put supplies away.',
+                '<strong>Smaller steps:</strong> using the step stool safely: open, lock, check footing, climb, face the shelf, step down, close, put away.',
+                '<strong>Workplace Standard:</strong> stacks neat and correctly sized, aisles clear, the pace Ms. Patel expects, and the step stool used safely and put away.',
+                '<strong>Before teaching:</strong> check the steps with Ms. Patel and the work experience coordinator, walk through them with Avery, and collect a baseline.',
+              ] },
+              { type: 'p', html: 'Missing an idea? Revisit Module 3.' },
+            ],
+          },
+        },
+        {
+          id: 'cap-part3',
+          kind: 'Try it',
+          title: 'Part 3: Chaining, cues, and fading',
+          lead: 'Plan how Avery will learn, and how your help will fade.',
+          activity: {
+            type: 'write',
+            items: [
+              { id: 'cap-chain', prompt: 'Choose a chaining strategy and explain why.' },
+              { id: 'cap-fade', prompt: 'Name the natural cues, your wait time, the first prompt you’ll use, and your fading plan.' },
+            ],
+            model: [
+              { type: 'list', items: [
+                '<strong>Strategy:</strong> total-task instruction. Avery already does the first two sections and walks the whole floor every shift.',
+                '<strong>Natural cues:</strong> the next section’s sign, messy stacks, and the finished sections behind Avery.',
+                '<strong>Wait and prompt:</strong> after an interruption, give Avery ample wait time. Learn how long Avery needs. If Avery doesn’t start, point to the section sign or ask, “What’s next?” before saying the section out loud.',
+                '<strong>Fading:</strong> once Avery restarts on their own after most interruptions, stand farther away. Then move to check-ins.',
+              ] },
+              { type: 'p', html: 'Missing an idea? Revisit Module 4 for chaining and Module 5 for cues, wait time, and fading.' },
+            ],
+          },
+        },
+        {
+          id: 'cap-part4',
+          kind: 'Try it',
+          title: 'Part 4: A support trial',
+          lead: 'Use the support trial loop from Module 2.',
+          activity: {
+            type: 'write',
+            items: [
+              { id: 'cap-explore', prompt: 'Name the barrier and at least two supports to explore.' },
+              { id: 'cap-trial', prompt: 'How does Avery choose? How will you try the support during real work, and what will you collect?' },
+            ],
+            model: [
+              { type: 'list', items: [
+                '<strong>Identify:</strong> noise and interruptions make it hard to find the next section.',
+                '<strong>Explore:</strong> a section card with a clip Avery moves to mark the place, headphones the store allows, or recovering the floor at a quieter time.',
+                '<strong>Choose:</strong> Avery tries holding each one, hears what each might help with, and chooses the section card with a clip.',
+                '<strong>Try and collect:</strong> use it during normal shifts. Record restarts, prompts, stack quality, time, and Avery’s feedback.',
+                '<strong>Decide:</strong> keep, revise, replace, or discontinue.',
+              ] },
+              { type: 'p', html: 'Missing an idea? Revisit Module 2.' },
+            ],
+          },
+        },
+        {
+          id: 'cap-part5',
+          kind: 'Try it',
+          title: 'Part 5: Data and safety',
+          lead: 'Plan what you’ll record and where the real safety lines are.',
+          activity: {
+            type: 'write',
+            items: [
+              { id: 'cap-data', prompt: 'What quantitative data and what qualitative data will you collect?' },
+              { id: 'cap-safety', prompt: 'Where does dignity of risk apply? Name any real safety line and what you’d do.' },
+            ],
+            model: [
+              { type: 'list', items: [
+                '<strong>Quantitative:</strong> restarts on Avery’s own, the number and level of prompts, stack errors, minutes to finish, and Workplace Standard checks met.',
+                '<strong>Qualitative:</strong> what happened before Avery lost track, the cue Avery noticed, the strategy Avery used, and what Avery said about how it went.',
+                '<strong>Dignity of risk:</strong> slower work alone isn’t an emergency, and Avery can make and fix ordinary folding mistakes.',
+                '<strong>Safety line:</strong> an unlocked step stool or a blocked aisle gets fixed right away. Then explain what happened and ask Avery’s view.',
+              ] },
+              { type: 'p', html: 'Missing an idea? Revisit Module 7 for data and Module 8 for safety.' },
+            ],
+          },
+        },
+        {
+          id: 'cap-part6',
+          kind: 'Try it',
+          title: 'Part 6: Communication and the decision',
+          lead: 'Plan who talks to whom, and what evidence will change the plan.',
+          activity: {
+            type: 'write',
+            items: [
+              { id: 'cap-communication', prompt: 'How will Avery, Ms. Patel, coworkers, and you each communicate?' },
+              { id: 'cap-decision', prompt: 'What evidence would lead you to keep, revise, or stop the plan?' },
+            ],
+            model: [
+              { type: 'list', items: [
+                '<strong>Avery:</strong> uses a practiced question when it’s hard to restart: “Can you show me which section I was on?”',
+                '<strong>Ms. Patel:</strong> confirms the standard, approves supports, and gives feedback directly to Avery.',
+                '<strong>Coworkers:</strong> answer Avery’s questions the way they would for any new worker.',
+                '<strong>Coach:</strong> teaches, collects data, fades, and reports through the program.',
+                '<strong>Decision:</strong> keep the plan if restarts on Avery’s own rise and quality holds. Revise it if prompts stay level. Stop using the clip once Avery restarts without it.',
+              ] },
+              { type: 'p', html: 'Missing an idea? Revisit Module 1 for roles, Module 6 for communication, and Module 7 for decisions.' },
+            ],
+          },
+        },
+        {
+          id: 'cap-revise',
+          kind: 'Learn',
+          title: 'Revision check',
+          lead: 'Test your whole plan with these questions. Go back and revise any part that is missing.',
+          blocks: [
+            { type: 'list', items: [
+              'Does the plan start with Avery’s goal and Avery’s view?',
+              'Could another coach follow the task analysis and the teaching plan tomorrow?',
+              'Will natural cues take over as your prompts fade?',
+              'Does the support trial include both performance data and Avery’s feedback?',
+              'Are the safety lines specific, and tied to the store’s procedures?',
+              'Does every person have a clear part in the communication?',
+              'What evidence would lead you to revise or stop the plan?',
+            ] },
+          ],
+        },
+        {
+          id: 'cap-two-students',
+          kind: 'See it',
+          title: 'Same skill, two students: where Maya and Luis are now',
+          lead: 'You’ve followed both students through the course. Here’s what all of that planning built.',
+          blocks: [
+            { type: 'twoStudents',
+              maya: 'Maya closes the café dish room on her own, asks Rosa when something changes, and uses a checklist posted by the sink. Ben checks in at the end of her shift. Carla and Rosa give her feedback directly.',
+              luis: 'Luis resets rooms with his picture sequence, checks his cart and his step stool, and tells Mr. Okafor when he needs towels or a break, using his speech app. Ben checks in from the front of the building.',
+              same: 'Both students do real work closer to the Workplace Standard, with workplace supports that will stay after the coach steps back. The path and the pace were different.' },
+          ],
+        },
+        {
+          id: 'cap-reflection',
+          kind: 'Try it',
+          title: 'Final reflection',
+          lead: 'Think back to how you coached before this course. Then write three short answers.',
+          activity: {
+            type: 'write',
+            items: [
+              { id: 'cap-begin', prompt: 'One practice you will begin' },
+              { id: 'cap-reduce', prompt: 'One practice you will reduce or stop' },
+              { id: 'cap-ask', prompt: 'One question to bring to your supervisor' },
+            ],
+            model: [
+              { type: 'list', items: [
+                '<strong>Begin:</strong> “Before I prompt, I’ll check that the natural cue is there and give the student ample wait time.”',
+                '<strong>Reduce:</strong> “I’ll stop answering questions coworkers ask me about the student. I’ll redirect them to the student.”',
+                '<strong>Ask:</strong> “Can you observe me during a room reset and tell me where I could fade?”',
+              ] },
+              { type: 'p', html: 'Yours will be about your own students and sites. Your supervisor reads your reflection and will follow up with observation and coaching.' },
+            ],
+          },
+        },
+        {
+          id: 'cap-questions',
+          kind: 'Your questions',
+          title: 'What questions do you still have?',
+          lead: 'Your supervisor reads these and will follow up with you. Write a question, or check the box if you have none right now. One is required to finish the capstone.',
+          activity: { type: 'questions', items: [
+            { id: 'cap-questions-q', prompt: 'Your questions about the capstone or the course' },
+          ] },
+        },
+        {
+          id: 'cap-job-site',
+          kind: 'Job-site action',
+          title: 'Job-site action',
+          lead: 'Do one of these, then come back and record it. You can finish the capstone now and record this later.',
+          blocks: [
+            { type: 'cards', items: [
+              { title: 'At your site', tone: 'yellow', items: ['Choose one student and one task. Use the six parts of the capstone to write or update that student’s plan with your work experience coordinator. Use initials only.'] },
+              { title: 'Or, from past practice', tone: 'gray', items: ['Choose one plan already in use at your site. Check it with the revision questions, and note one part you would change. Use initials only.'] },
+            ] },
+          ],
+          activity: { type: 'action', id: 'cap-action', prompt: 'Do one: choose one student and one task, and use the six parts of the capstone to write or update that student’s plan with your work experience coordinator. Or: check a plan already in use at your site with the revision questions, and note one part you would change. Use initials only.' },
+        },
+      ],
+    },
   ],
 };
 

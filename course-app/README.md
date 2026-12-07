@@ -2,7 +2,7 @@
 
 The self-paced job coach course as a Google Apps Script web app. Coaches sign in with their usd497.org account. Their answers, progress, and job-site actions are saved to a Google Sheet that only you can open. Supervisors see progress and record observations inside the app.
 
-**Prototype status:** Modules 1 to 5 are complete. Modules 6 to 8 and the capstone show as "Coming soon" until they are built.
+**Prototype status:** All eight modules and the capstone are built.
 
 ```
 Coach or supervisor ──(usd497.org sign-in)──> Web app (runs as you) ──> Google Sheet "Job Coach Training records"

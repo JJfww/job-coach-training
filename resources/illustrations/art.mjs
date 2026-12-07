@@ -190,6 +190,69 @@ export const promptLadder = (() => {
   );
 })();
 
+// Module 6 cover: Luis sends a message from his speech app, and a reply comes straight back to him.
+export const talkDirect = (() => {
+  const grid = [0, 1, 2, 3].map((i) => {
+    const x = 160 + (i % 2) * 34;
+    const y = 36 + Math.floor(i / 2) * 26;
+    return `<rect x="${x}" y="${y}" width="28" height="20" rx="4" fill="${i % 3 ? PALE_CORAL : YELLOW}" stroke="${INK}" stroke-width="1.5"/>`;
+  }).join("");
+  return svg(
+    390, 196,
+    `<rect x="0" y="176" width="390" height="4" rx="2" fill="${PALE_GRAY}"/>` +
+      person(LOOKS.luis, 0, 10, 0.98) +
+      `<path d="M148 22 h88 a10 10 0 0 1 10 10 v48 a10 10 0 0 1 -10 10 h-58 l-22 18 l4 -18 h-12 a10 10 0 0 1 -10 -10 v-48 a10 10 0 0 1 10 -10z" fill="#FFFFFF" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>` +
+      grid +
+      `<path d="M262 96 h104 a10 10 0 0 1 10 10 v34 a10 10 0 0 1 -10 10 h-74 l-30 16 l8 -16 h-8 a10 10 0 0 1 -10 -10 v-34 a10 10 0 0 1 10 -10z" fill="${PALE_GRAY}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>` +
+      `<path d="M276 116 h84 M276 130 h58" stroke="${GRAY}" stroke-width="4" stroke-linecap="round"/>`,
+    "Luis with his speech app. A speech bubble of picture buttons goes out from him, and a reply bubble comes back to him directly.",
+  );
+})();
+
+// Module 7 cover: Dana with her clipboard beside a bar chart where prompts drop after a support starts.
+export const promptData = (() => {
+  const bars = [62, 70, 64, 50, 40, 30, 20, 20].map((h, i) => {
+    const x = 142 + i * 28;
+    return `<rect x="${x}" y="${160 - h * 1.6}" width="20" height="${h * 1.6}" rx="3" fill="${i < 3 ? PALE_GRAY : CORAL}" stroke="${INK}" stroke-width="1.5"/>`;
+  }).join("");
+  return svg(
+    390, 196,
+    `<rect x="0" y="176" width="390" height="4" rx="2" fill="${PALE_GRAY}"/>` +
+      person(LOOKS.dana, 0, 10, 0.98) +
+      `<path d="M134 20 V160 H370" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>` +
+      `<path d="M223 24 V160" stroke="${GRAY}" stroke-width="2" stroke-dasharray="5 5"/>` +
+      bars +
+      `<text x="142" y="190" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="${GRAY}">Before</text>` +
+      `<text x="232" y="190" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="${GRAY}">During the support trial</text>`,
+    "Dana with her clipboard next to a bar chart. Three gray bars before a support trial are tall. The coral bars during the trial get shorter as prompts drop.",
+  );
+})();
+
+// Module 8 cover: Luis checks a cart load before moving it, beside a caution triangle.
+export const safetyCheck = svg(
+  390, 196,
+  `<rect x="0" y="176" width="390" height="4" rx="2" fill="${PALE_GRAY}"/>` +
+    person(LOOKS.luis, 0, 10, 0.98) +
+    `<rect x="132" y="128" width="120" height="12" rx="3" fill="${GRAY}"/><circle cx="148" cy="160" r="10" fill="${INK}"/><circle cx="236" cy="160" r="10" fill="${INK}"/><path d="M252 134 v-50" stroke="${GRAY}" stroke-width="6" stroke-linecap="round"/>` +
+    `<rect x="140" y="92" width="52" height="36" rx="3" fill="#B9844F" stroke="${INK}" stroke-width="2"/><rect x="196" y="98" width="46" height="30" rx="3" fill="#B9844F" stroke="${INK}" stroke-width="2"/>` +
+    `<rect x="150" y="58" width="56" height="34" rx="3" fill="#C99A63" stroke="${INK}" stroke-width="2"/>` +
+    `<path d="M178 58 v34 M140 110 h52 M196 113 h46" stroke="${INK}" stroke-width="1.5" opacity=".4"/>` +
+    `<path d="M322 52 L366 132 H278z" fill="${YELLOW}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M322 78 v28" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><circle cx="322" cy="118" r="4" fill="${INK}"/>`,
+  "Luis next to a supply cart stacked with boxes, checking the load before he moves it. A yellow caution sign stands beside the cart.",
+);
+
+// Capstone cover: Maya and Luis on a path that rises toward a flag, with the coach's footprints fading behind.
+export const capstonePath = svg(
+  390, 196,
+  `<rect x="0" y="176" width="390" height="4" rx="2" fill="${PALE_GRAY}"/>` +
+    `<path d="M10 172 C120 170 200 120 340 60" fill="none" stroke="${PALE_YELLOW}" stroke-width="22" stroke-linecap="round"/>` +
+    [[40, 0.9], [74, 0.6], [108, 0.35], [142, 0.15]].map(([x, o]) => `<ellipse cx="${x}" cy="${171 - (x - 10) * 0.06}" rx="6" ry="3.5" fill="${GRAY}" opacity="${o}"/>`).join("") +
+    person(LOOKS.maya, 160, 32, 0.82) +
+    person(LOOKS.luis, 232, 22, 0.82) +
+    `<path d="M346 56 V12" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="M346 12 h34 l-8 9 l8 9 h-34z" fill="${CORAL}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`,
+  "Maya and Luis walking up a path toward a flag. Behind them, a coach's footprints fade away.",
+);
+
 // Callout icons, 48 x 48.
 export const ICONS = {
   tip: svg(48, 48, `<circle cx="24" cy="24" r="23" fill="${PALE_YELLOW}"/><path d="M24 11 a9 9 0 0 1 5.4 16.2 c-1 .8-1.4 1.6-1.4 2.8 v1 h-8 v-1 c0-1.2-.4-2-1.4-2.8 A9 9 0 0 1 24 11z" fill="${YELLOW}" stroke="${INK}" stroke-width="2"/><path d="M20 35 h8 M21 38.5 h6" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`, "Coach's tip"),

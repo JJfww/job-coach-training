@@ -57,6 +57,9 @@ test("bad answers are refused", () => {
   assert.throws(() => env.server.saveResponse({ module: "m1", item: "m1-cp-q1", answer: 9 }), /Choose one/);
   assert.throws(() => env.server.saveResponse({ module: "m1", item: "nope", answer: 0 }), /not found/);
   assert.throws(() => env.server.saveResponse({ module: "m1", item: "m1-coworker-say", answer: "   " }), /Write a response/);
+  assert.throws(() => env.server.saveProgress({ module: "m8", screen: "x", event: "reached" }), /not found/);
+  // A module with no screens yet shows as "Coming soon" and can't be saved to.
+  env.server.COURSE.modules.find((module) => module.id === "m8").screens = [];
   assert.throws(() => env.server.saveProgress({ module: "m8", screen: "x", event: "reached" }), /not available/);
 });
 

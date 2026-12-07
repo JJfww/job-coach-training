@@ -6,7 +6,7 @@
 // Paths resolve from this file, so it can run from any folder.
 import fs from "node:fs";
 import path from "node:path";
-import { portrait, roleCircle, fadeStrip, supportChoice, taskSteps, chainLinks, promptLadder, ICONS } from "../../resources/illustrations/art.mjs";
+import { portrait, roleCircle, fadeStrip, supportChoice, taskSteps, chainLinks, promptLadder, talkDirect, promptData, safetyCheck, capstonePath, ICONS } from "../../resources/illustrations/art.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
@@ -29,6 +29,10 @@ const art = `const ART = ${JSON.stringify({
   taskSteps,
   chainLinks,
   promptLadder,
+  talkDirect,
+  promptData,
+  safetyCheck,
+  capstonePath,
   icons: ICONS,
 })};\n`;
 

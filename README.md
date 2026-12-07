@@ -2,7 +2,7 @@
 
 A self-paced training course for school job coaches who support students with disabilities at community work sites. Coaches learn to teach real job tasks, use the least help that works, fade that help, and build toward each student doing the job to the Workplace Standard as independently as possible.
 
-Created by Jennifer Burnes. **Work in progress:** Modules 1 to 5 are complete. Modules 6 to 8 and the capstone are being built.
+Created by Jennifer Burnes. **Work in progress:** All eight modules and the capstone are drafted and in review.
 
 **Try the demo:** https://jjfww.github.io/job-coach-training/
 
@@ -21,10 +21,10 @@ Job coaches are often hired with little training and then work alone at a job si
 | 3 | Task analysis, task hierarchy, and the Workplace Standard |
 | 4 | Systematic instruction and chaining |
 | 5 | The prompt hierarchy, wait time, and fading |
-| 6 | Workplace communication, AAC, and natural supports (in progress) |
-| 7 | Observation, data, and positive problem-solving (in progress) |
-| 8 | Safety, workplace judgment, partnership, and dignity of risk (in progress) |
-| Capstone | Plan, coach, observe, and revise (in progress) |
+| 6 | Workplace communication, AAC, and natural supports |
+| 7 | Observation, data, and positive problem-solving |
+| 8 | Safety, workplace judgment, partnership, and dignity of risk (in review) |
+| Capstone | Plan, coach, observe, and revise (in review) |
 
 ## How it teaches
 
