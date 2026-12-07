@@ -96,7 +96,7 @@
   function screenDone(screen) {
     const activity = screen.activity;
     if (!activity || activity.type === 'action') return true;
-    return activity.items.every((item) => responsesFor(item.id).length > 0);
+    return activity.items.every((item) => item.optional || responsesFor(item.id).length > 0);
   }
 
   // Varied, stable wording so feedback doesn't repeat word for word.
@@ -166,6 +166,13 @@
         return `<div class="callout tone-${block.tone || 'yellow'}">${block.html}</div>`;
       case 'scenario':
         return `<div class="scenario">${block.html}</div>`;
+      case 'printSheet':
+        return `<div class="print-go"><button class="btn" data-action="print">Print this sheet</button>
+          <span class="meta">Or save it as a PDF from the print window.</span></div>
+          <section class="print-sheet"><h2 class="print-title">${block.title}</h2>${block.intro ? `<p>${block.intro}</p>` : ''}
+          <div class="cards">${block.columns.map((col) => `<section class="card tone-${col.tone || 'gray'}"><h3>${col.title}</h3>
+            <ul class="list">${col.items.map((item) => `<li>${item}</li>`).join('')}</ul></section>`).join('')}</div>
+          ${block.closing ? `<p class="print-closing">${block.closing}</p>` : ''}</section>`;
       default:
         return '';
     }
@@ -235,6 +242,29 @@
     </div>`;
   }
 
+  // Course evaluation: ratings plus optional short answers. Answers can be changed and saved again.
+  function surveyHtml(module, activity) {
+    const latestFor = (item) => { const rows = responsesFor(item.id); return rows[rows.length - 1]; };
+    const saved = activity.items.filter((item) => !item.optional).every((item) => latestFor(item));
+    const fields = activity.items.map((item) => {
+      const key = `survey:${item.id}`;
+      const latest = latestFor(item);
+      if (item.options) {
+        const current = key in state.drafts ? Number(state.drafts[key]) : latest ? item.options.indexOf(latest.Answer) : -1;
+        return `<fieldset class="question rating"><legend>${item.prompt}</legend>
+          <div class="rating-row"><span class="meta">${item.low}</span>${item.options.map((option, i) => `<label class="option choosable ${current === i ? 'is-picked' : ''}">
+            <input type="radio" name="${item.id}" value="${i}" data-draft="${key}" ${current === i ? 'checked' : ''}><span>${option}</span></label>`).join('')}<span class="meta">${item.high}</span></div></fieldset>`;
+      }
+      const value = key in state.drafts ? state.drafts[key] : latest ? latest.Answer : '';
+      return `<label class="field"><span class="field-label">${item.prompt}${item.optional ? ' <span class="meta">Optional</span>' : ''}</span>
+        <textarea rows="3" data-draft="${key}">${esc(value)}</textarea></label>`;
+    }).join('');
+    const busy = state.busy[`survey:${module.id}`];
+    return `<div class="write survey">${fields}
+      ${saved ? '<p class="saved-note">Saved. Thank you for your feedback.</p>' : ''}
+      <button class="btn" data-action="survey" data-module="${module.id}" ${busy ? 'disabled' : ''}>${busy ? 'Saving…' : saved ? 'Save changes' : 'Save my evaluation'}</button></div>`;
+  }
+
   // End-of-module questions: a question, or "No questions right now". One is required.
   function questionsHtml(module, activity) {
     return activity.items.map((item) => {
@@ -261,6 +291,7 @@
     if (activity.type === 'questions') return questionsHtml(module, activity);
     if (activity.type === 'write') return writeHtml(module, activity);
     if (activity.type === 'action') return actionHtml(module, activity);
+    if (activity.type === 'survey') return surveyHtml(module, activity);
     return activity.items.map((item, i) => choiceHtml(module, item, i + 1, activity.items.length)).join('');
   }
 
@@ -422,7 +453,8 @@
       ${actionScreen >= 0 && status.actionsDone < status.actionsTotal ? `<div class="callout tone-yellow">Remember your job-site action. After your next site visit, come back and record what you noticed.
         <div><button class="link" data-action="open" data-module="${module.id}" data-index="${actionScreen}">Go to the job-site action</button></div></div>` : ''}
       <div class="welcome-go">
-        ${next ? `<button class="btn big" data-action="open" data-module="${next.id}" data-index="0">Start ${next.label}</button>` : '<p>The next module is coming soon.</p>'}
+        ${next ? `<button class="btn big" data-action="open" data-module="${next.id}" data-index="0">Start ${next.label}</button>`
+          : COURSE.modules.every(isAvailable_) ? '<p><strong>You’ve finished the course.</strong> Thank you for the work you put into it.</p>' : '<p>The next module is coming soon.</p>'}
         <button class="btn ghost big" data-action="home">Back to course</button>
       </div>
     </main>`;
@@ -474,7 +506,7 @@
       const items = moduleItems_(module).map(({ activity, item }) => {
         const rows = records.responses.filter((row) => row.Item === item.id);
         if (!rows.length) return `<li><p class="q">${item.prompt}</p><p class="meta">Not answered yet</p></li>`;
-        if (activity.type === 'write' || activity.type === 'questions') {
+        if (activity.type === 'write' || activity.type === 'questions' || activity.type === 'survey') {
           const latest = rows[rows.length - 1];
           return `<li><p class="q">${item.prompt}</p><blockquote>${multiline(latest.Answer)}</blockquote>
             <p class="meta">${formatDate(latest.Time, true)}${rows.length > 1 ? ` · revised ${rows.length - 1} time${rows.length > 2 ? 's' : ''}` : ''}</p></li>`;
@@ -639,6 +671,35 @@
         clearDrafts(key);
       });
     },
+    survey: (el) => {
+      const { moduleId, index } = state.view;
+      const activity = findModule_(moduleId).screens[index].activity;
+      const missing = activity.items.filter((item) => !item.optional && !(`survey:${item.id}` in state.drafts) && !responsesFor(item.id).length);
+      if (missing.length) {
+        showToast('Choose a rating for each question before you save.');
+        return;
+      }
+      const changed = activity.items.filter((item) => {
+        const key = `survey:${item.id}`;
+        if (!(key in state.drafts)) return false;
+        const rows = responsesFor(item.id);
+        const latest = rows[rows.length - 1];
+        const answer = item.options ? item.options[Number(state.drafts[key])] : String(state.drafts[key]).trim();
+        return answer && (!latest || latest.Answer !== answer);
+      });
+      if (!changed.length) {
+        showToast('Nothing has changed since your last save.');
+        return;
+      }
+      saving(`survey:${el.dataset.module}`, async () => {
+        for (const item of changed) {
+          state.records = await call('saveResponse', { module: el.dataset.module, item: item.id, answer: item.options ? Number(state.drafts[`survey:${item.id}`]) : state.drafts[`survey:${item.id}`] });
+        }
+        clearDrafts('survey:');
+        showToast('Evaluation saved. Thank you.');
+      });
+    },
+    print: () => window.print(),
     'save-action': (el) => {
       const prefix = `action:${el.dataset.id}:`;
       const rows = state.records.actions.filter((row) => row.Action === el.dataset.id);
@@ -703,12 +764,17 @@
       if (again) again.focus();
     } else if (el.dataset.draft && el.tagName === 'SELECT') {
       state.drafts[el.dataset.draft] = el.value;
+    } else if (el.dataset.draft && el.type === 'radio') {
+      state.drafts[el.dataset.draft] = el.value;
+      render();
+      const again = app.querySelector(`[data-draft="${el.dataset.draft}"][value="${el.value}"]`);
+      if (again) again.focus();
     }
   });
 
   app.addEventListener('input', (event) => {
     const el = event.target;
-    if (el.dataset.draft && el.type !== 'checkbox') state.drafts[el.dataset.draft] = el.value;
+    if (el.dataset.draft && el.type !== 'checkbox' && el.type !== 'radio') state.drafts[el.dataset.draft] = el.value;
   });
 
   app.addEventListener('submit', (event) => {

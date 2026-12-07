@@ -27,7 +27,7 @@ test("every question is complete", () => {
   COURSE.modules.flatMap((module) => module.screens).forEach((screen) => {
     const activity = screen.activity;
     if (!activity) return;
-    assert.ok(["choice", "checkpoint", "write", "action", "questions"].includes(activity.type), screen.id);
+    assert.ok(["choice", "checkpoint", "write", "action", "questions", "survey"].includes(activity.type), screen.id);
     if (activity.type === "write") assert.ok(activity.model && activity.model.length, `${screen.id} needs a model response`);
     if (activity.type === "choice" || activity.type === "checkpoint") {
       activity.items.forEach((item) => {

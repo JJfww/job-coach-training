@@ -62,7 +62,9 @@ function moduleStatus_(module, records) {
   const progress = records.progress.filter((row) => row.Module === module.id);
   const reached = {};
   progress.forEach((row) => { reached[row.Screen] = true; });
-  const done = items.filter((entry) => answered[entry.item.id]).length;
+  // Optional items (open evaluation questions) never hold up completion.
+  const needed = items.filter((entry) => !entry.item.optional);
+  const done = needed.filter((entry) => answered[entry.item.id]).length;
   const complete = progress.some((row) => row.Event === 'complete');
   const actionScreens = module.screens.filter((screen) => screen.activity && screen.activity.type === 'action');
   const actions = latestBy_(records.actions.filter((row) => row.Module === module.id), 'Action');
@@ -73,8 +75,8 @@ function moduleStatus_(module, records) {
     started: progress.length > 0 || responses.length > 0,
     complete,
     answered: done,
-    required: items.length,
-    canComplete: items.length === done,
+    required: needed.length,
+    canComplete: needed.length === done,
     resumeAt,
     actionsDone: actionScreens.filter((screen) => actions[screen.activity.id]).length,
     actionsTotal: actionScreens.length,

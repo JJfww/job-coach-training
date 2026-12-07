@@ -177,3 +177,22 @@ test("end-of-module questions: a question or no questions is required, and super
   assert.equal(row.questions[0].Answer, "How far away should I stand when fading?");
   assert.equal(env.sheetRows("Responses").filter((r) => r[2] === "m1-questions-q" || r.includes("m1-questions-q")).length, 2);
 });
+
+test("course evaluation: ratings are required, short answers are optional, and changes are new rows", () => {
+  const env = loadServer();
+  env.as(COACH);
+  const module = env.server.findModule_("cap");
+  const survey = module.screens.find((screen) => screen.activity && screen.activity.type === "survey").activity;
+  assert.throws(() => env.call("saveResponse", { module: "cap", item: "cap-eval-useful", answer: 9 }), /Choose a rating/);
+  assert.throws(() => env.call("saveResponse", { module: "cap", item: "cap-eval-helped", answer: "  " }), /Write a response/);
+  env.call("saveResponse", { module: "cap", item: "cap-eval-useful", answer: 3 });
+  let records = env.call("saveResponse", { module: "cap", item: "cap-eval-useful", answer: 4 });
+  const rows = records.responses.filter((row) => row.Item === "cap-eval-useful");
+  assert.deepEqual(rows.map((row) => row.Answer), ["4", "5"]);
+  assert.equal(rows[0].Correct, "");
+  // Every required question answered, open evaluation questions left blank: the capstone can be finished.
+  answerAll(env, module);
+  records = env.call("saveProgress", { module: "cap", event: "complete" });
+  assert.equal(env.server.moduleStatus_(module, records).complete, true);
+  assert.ok(survey.items.some((item) => item.optional));
+});

@@ -35,7 +35,7 @@ const COURSE = {
   title: 'Job Coach Training',
   subtitle: 'Independence in Practice',
   // Saved with every record so old answers can be matched to the wording they answered.
-  version: '2026-12-07.2',
+  version: '2026-12-07.4',
   // The course overview on the home page. Mirrors the "Course goals" screen in the deck.
   goals: [
     'Protect the student’s role as the worker and decision maker',
@@ -1904,6 +1904,7 @@ const COURSE = {
               ['<strong>Asking for help</strong>', '“I can’t reach the top shelf. Can you help?”'],
               ['<strong>Requesting a break or accommodation</strong>', '“It’s loud here. Can I wear my headphones?”'],
               ['<strong>Reporting something broken</strong>', '“The price gun isn’t working. Is there another one?”'],
+              ['<strong>Calling in absent</strong>', '“This is Maya. I’m sick today and won’t be at work. I’ll let you know about tomorrow.”'],
               ['<strong>Responding to feedback</strong>', '“Okay. I’ll fold them smaller next time.”'],
               ['<strong>Everyday social talk</strong>', 'Greeting coworkers, saying thanks, and telling the supervisor when running late'],
             ] },
@@ -2505,7 +2506,7 @@ const COURSE = {
       question: 'Is this a real danger, or a chance to learn?',
       art: 'safetyCheck',
       outcomes: [
-        'Tell ordinary risk, a teachable error, an emerging hazard, and imminent serious harm apart.',
+        'Tell apart a situation with no safety concern, a teachable error, an emerging hazard, and imminent serious harm.',
         'Use the least intrusive action that keeps everyone safe.',
         'Protect the student’s choices, voice, and dignity while responding to risk.',
         'Check that a workplace support doesn’t create a new safety problem.',
@@ -2530,7 +2531,7 @@ const COURSE = {
           blocks: [
             { type: 'table', head: ['Term', 'What it means'], rows: [
               ['<strong>Dignity of risk</strong>', 'Every person’s right to make choices, take reasonable risks, and learn from ordinary mistakes'],
-              ['<strong>Ordinary risk</strong>', 'A normal part of working, such as a slower but safe pace or a choice you wouldn’t make'],
+              ['<strong>No safety concern</strong>', 'No risk at all, such as a slower pace, a different way of doing a step, or a choice you wouldn’t make. Most of a shift looks like this.'],
               ['<strong>Teachable error</strong>', 'A mistake with no danger, such as an item on the wrong shelf'],
               ['<strong>Emerging hazard</strong>', 'A condition that could cause harm if it continues, such as a cart stacked too high'],
               ['<strong>Imminent serious harm</strong>', 'Real danger right now, such as a hand reaching into a running machine'],
@@ -2541,16 +2542,16 @@ const COURSE = {
         {
           id: 'm8-levels',
           kind: 'Learn',
-          title: 'Four levels of risk',
-          lead: 'The level of risk decides how quickly and how strongly you act.',
+          title: 'Is it a safety issue?',
+          lead: 'Many tasks carry no real risk. When something catches your eye, first decide which of these it is. That decides how quickly and how strongly you act.',
           blocks: [
-            { type: 'table', head: ['Level', 'Example', 'Coach response'], rows: [
-              ['<strong>Ordinary risk</strong>', 'Maya stocks more slowly than her coworkers. Her work is accurate and safe.', 'Observe. Teach only if the Workplace Standard is affected.'],
+            { type: 'table', head: ['Situation', 'Example', 'Coach response'], rows: [
+              ['<strong>No safety concern</strong>', 'Maya stocks more slowly than her coworkers. Her work is accurate.', 'Not a safety issue. If pace falls short of the Workplace Standard, that’s teaching, from Modules 4 and 5.'],
               ['<strong>Teachable error</strong>', 'Maya puts two cans on the wrong shelf.', 'Wait for her to notice. Then use respectful error correction from Module 5.'],
               ['<strong>Emerging hazard</strong>', 'Luis stacks boxes on his cart so the top box hangs over the edge. The cart hasn’t moved.', 'Pause the task, name the risk, and coach Luis to fix it.'],
               ['<strong>Imminent serious harm</strong>', 'At the café, Maya reaches into the dish machine while it’s running.', 'Act immediately. Then follow the site’s emergency procedure.'],
             ] },
-            { type: 'coach', kind: 'tip', html: 'Most of what you see on a shift is ordinary risk or a teachable error. If you treat everything as an emergency, the student learns that every mistake is dangerous, and that you’ll always step in.' },
+            { type: 'coach', kind: 'tip', html: 'Most of what you see on a shift is no safety concern at all, or a teachable error. If you treat everything as an emergency, the student learns that every mistake is dangerous, and that you’ll always step in.' },
           ],
         },
         {
@@ -2608,34 +2609,34 @@ const COURSE = {
         {
           id: 'm8-classify',
           kind: 'Try it',
-          title: 'Practice: name the level of risk',
-          lead: 'Choose the level of risk for each situation. Read the response after each answer.',
+          title: 'Practice: is it a safety issue?',
+          lead: 'Choose the best description of each situation. Read the response after each answer.',
           activity: { type: 'choice', items: [
             {
               id: 'm8-level-q1',
-              prompt: 'Maya faces the cereal shelf more slowly than her coworkers. Every label faces out, and the aisle is clear.',
-              options: ['Ordinary risk', 'Teachable error', 'Emerging hazard', 'Imminent serious harm'],
+              prompt: 'Luis restocks the soap before the hand towels, the reverse of the order in his picture sequence. Both get done correctly, and the order doesn’t matter to Mr. Okafor.',
+              options: ['No safety concern', 'Teachable error', 'Emerging hazard', 'Imminent serious harm'],
               answer: 0,
-              explain: 'Slower but accurate and safe work is ordinary. Observe. If pace falls short of the Workplace Standard, build fluency once the steps are solid.',
+              explain: 'There’s no danger and no error. Luis’s way works, so let it be. Not everything needs a response.',
             },
             {
               id: 'm8-level-q2',
               prompt: 'Luis sprays cleaner on a break room table right next to an open box of donuts.',
-              options: ['Ordinary risk', 'Teachable error', 'Emerging hazard', 'Imminent serious harm'],
+              options: ['No safety concern', 'Teachable error', 'Emerging hazard', 'Imminent serious harm'],
               answer: 2,
               explain: 'Spray on food could make someone sick if it continues. Pause the spraying, name the concern, and teach the site’s rule, such as moving food first. Add that step to the task analysis.',
             },
             {
               id: 'm8-level-q3',
               prompt: 'A coworker is backing a floor scrubber toward Luis. Luis has his headphones on and doesn’t hear it.',
-              options: ['Ordinary risk', 'Teachable error', 'Emerging hazard', 'Imminent serious harm'],
+              options: ['No safety concern', 'Teachable error', 'Emerging hazard', 'Imminent serious harm'],
               answer: 3,
               explain: 'Act immediately: get the coworker’s and Luis’s attention. Afterward, explain what happened in a way Luis understands, ask his view, and check his headphones plan with Mr. Okafor.',
             },
             {
               id: 'm8-level-q4',
               prompt: 'Maya puts the clean cups on the wrong shelf at the café.',
-              options: ['Ordinary risk', 'Teachable error', 'Emerging hazard', 'Imminent serious harm'],
+              options: ['No safety concern', 'Teachable error', 'Emerging hazard', 'Imminent serious harm'],
               answer: 1,
               explain: 'No danger. Wait for Maya to notice the shelf label. If she doesn’t, point to it, and let her move the cups herself.',
             },
@@ -2653,7 +2654,7 @@ const COURSE = {
               '<strong>Teach:</strong> Explain what happened in a way the student understands. Ask for the student’s view. Add teaching or a support so it doesn’t happen again.',
               '<strong>Coordinate:</strong> Document what’s required and tell the right people through the program’s channels.',
             ] },
-            { type: 'callout', tone: 'coral', html: 'Incident reports, injuries, and mandated reporting follow the program’s written procedures. Know them before you coach on your own.' },
+            { type: 'callout', tone: 'coral', html: 'Incident reports, injuries, and mandated reporting follow the program’s written procedures.' },
           ],
         },
         {
@@ -2702,15 +2703,18 @@ const COURSE = {
           blocks: [
             { type: 'cards', items: [
               { title: 'Privacy', tone: 'yellow', items: ['Student information is protected by FERPA. Share it only with the student’s team.', 'Don’t discuss a student’s disability or records with coworkers. The student decides what to share about themselves.', 'Talk about the student’s work, not their personal life.'] },
-              { title: 'Phones and records', tone: 'gray', items: ['Keep personal phone use to a minimum, and keep your eyes on the student', 'Use the program iPad for notes, photos, and videos', 'If something ends up on your personal phone, transfer it and delete it'] },
+              { title: 'Phones and records', tone: 'gray', items: ['Keep personal phone use to a minimum, and keep your eyes on the student', 'If something ends up on your personal phone, transfer it and delete it'] },
+              { title: 'Professional boundaries', tone: 'coral', items: ['With the student: on the job site, your role is to coach. Build trust through respect, consistency, and follow-through, not through small talk, entertaining, or being their friend. Be warm, and be direct and firm when the situation calls for it.', 'Outside work: follow the program’s guidelines on texting, social media, and contact with students.', 'With the family: share information through the program’s usual channels, and send questions about the student’s plan to the team.', 'With the workplace: you are a guest. Keep conversations professional, and leave personal opinions about the site, its staff, or other workers out of them.'] },
             ] },
+            { type: 'coach', kind: 'say', html: 'When a student starts chatting mid-task: “Tell me about it at break. What’s next on your list?”' },
+            { type: 'callout', tone: 'yellow', html: '<strong>When a student is absent:</strong> every student needs a plan for who tells the work site. Ideally, the student does, as a practiced work skill. If the student can’t, it’s the job coach’s responsibility. Tell the work site directly, which is best, or go through the work experience coordinator if it would mean using your personal phone.' },
             { type: 'coach', kind: 'tip', html: 'Follow the site’s rules the way any worker would: sign in, wear what the job requires, and take your concerns to the supervisor, not to coworkers.' },
           ],
         },
         {
           id: 'm8-procedures',
           kind: 'Try it',
-          title: 'Your program’s safety procedures',
+          title: 'Your program’s procedures',
           lead: 'Find out where each of these is kept, or who to ask. You need these answers before you coach on your own.',
           blocks: [
             { type: 'list', items: [
@@ -2718,7 +2722,9 @@ const COURSE = {
               'Incident reporting and mandated reporting',
               'Physical guidance and practices the program doesn’t allow',
               'Individualized behavior or crisis plans for your students',
-              'Who to contact when a student is absent or a concern comes up',
+              'Each student’s absence plan: who tells the work site, and how',
+              'Who to contact when a concern comes up',
+              'Professional boundaries: contact with students and families outside work, personal phone numbers, and social media',
             ] },
           ],
           activity: {
@@ -2768,7 +2774,7 @@ const COURSE = {
               prompt: 'Which of these is not an emergency?',
               options: ['A hand reaching into a running dish machine', 'A floor scrubber backing toward a student who can’t hear it', 'A student choosing to make two trips instead of one', 'A box about to fall from a moving cart'],
               answer: 2,
-              explain: 'A slower or different choice is ordinary. Dignity of risk means respecting it.',
+              explain: 'A different choice isn’t a safety concern. Dignity of risk means respecting it.',
             },
             {
               id: 'm8-cp-after',
@@ -2821,9 +2827,8 @@ const COURSE = {
       outcomes: [
         'Build one complete coaching plan for one student, using the whole course.',
         'Start from the student’s goal and perspective, and describe barriers without labels.',
-        'Connect the task analysis, teaching, prompting, fading, supports, data, safety, and communication in one plan.',
-        'Decide what evidence would lead you to keep, revise, or stop the plan.',
-        'Name one practice to begin, one to reduce, and one question for your supervisor.',
+        'Connect the task analysis, teaching, prompting, fading, supports, data, and safety in one plan.',
+        'Name one practice to begin, one to reduce, and one question for a supervisor: the workplace supervisor, your work experience coordinator, or the student’s classroom teacher.',
       ],
       screens: [
         {
@@ -2849,7 +2854,7 @@ const COURSE = {
           title: 'The case: Avery at a clothing store',
           lead: 'Use this case for every part of the capstone.',
           blocks: [
-            { type: 'scenario', html: 'Avery, 18, wants to work in retail after graduation. At a clothing store, Avery is learning to recover the sales floor: straightening, folding, and sizing the clothes in six sections. Ms. Patel is the floor supervisor.' },
+            { type: 'scenario', html: 'Avery, 18, wants to work in retail after graduation. At a clothing store, Avery is learning to put the sales floor back in order, which stores call recovery: refolding stacks, rehanging clothes, and returning items to the right section and size, in six sections. Ms. Patel is the floor supervisor.' },
             { type: 'list', items: [
               'Avery finishes the first two sections without help.',
               'After a customer or coworker interrupts, Avery loses track of the section and looks at the coach.',
@@ -2872,7 +2877,7 @@ const COURSE = {
             ],
             model: [
               { type: 'list', items: [
-                '<strong>Goal:</strong> Avery wants a retail job and wants to recover the floor with fewer reminders from the coach.',
+                '<strong>Goal:</strong> Avery wants a retail job and wants to put the sales floor back in order with fewer reminders from the coach.',
                 '<strong>Avery’s view:</strong> noise makes it hard to remember where to restart.',
                 '<strong>Barrier:</strong> after an interruption, Avery looks at the coach and doesn’t start the next section until the coach says “Next section.”',
               ] },
@@ -2888,15 +2893,15 @@ const COURSE = {
           activity: {
             type: 'write',
             items: [
-              { id: 'cap-ta', prompt: 'List the major parts of recovering the floor. Name one step that needs smaller steps of its own.' },
+              { id: 'cap-ta', prompt: 'List the major parts of putting the sales floor back in order. Name one step that needs smaller steps of its own.' },
               { id: 'cap-standard', prompt: 'What is the Workplace Standard for this task? What will you do before teaching begins?' },
             ],
             model: [
               { type: 'list', items: [
-                '<strong>Major parts:</strong> get the cart, go to the first section, recover each section, check the work, put supplies away.',
+                '<strong>Major parts:</strong> get the cart, go to the first section, straighten each section, check the work, put supplies away.',
                 '<strong>Smaller steps:</strong> using the step stool safely: open, lock, check footing, climb, face the shelf, step down, close, put away.',
                 '<strong>Workplace Standard:</strong> stacks neat and correctly sized, aisles clear, the pace Ms. Patel expects, and the step stool used safely and put away.',
-                '<strong>Before teaching:</strong> check the steps with Ms. Patel and the work experience coordinator, walk through them with Avery, and collect a baseline.',
+                '<strong>Before teaching:</strong> check the steps with Ms. Patel and the work experience coordinator, walk through them with Avery, and collect baseline data.',
               ] },
               { type: 'p', html: 'Missing an idea? Revisit Module 3.' },
             ],
@@ -2938,7 +2943,7 @@ const COURSE = {
             model: [
               { type: 'list', items: [
                 '<strong>Identify:</strong> noise and interruptions make it hard to find the next section.',
-                '<strong>Explore:</strong> a section card with a clip Avery moves to mark the place, headphones the store allows, or recovering the floor at a quieter time.',
+                '<strong>Explore:</strong> a section card with a clip Avery moves to mark the place, headphones the store allows, or working the floor at a quieter time.',
                 '<strong>Choose:</strong> Avery tries holding each one, hears what each might help with, and chooses the section card with a clip.',
                 '<strong>Try and collect:</strong> use it during normal shifts. Record restarts, prompts, stack quality, time, and Avery’s feedback.',
                 '<strong>Decide:</strong> keep, revise, replace, or discontinue.',
@@ -2962,33 +2967,10 @@ const COURSE = {
               { type: 'list', items: [
                 '<strong>Quantitative:</strong> restarts on Avery’s own, the number and level of prompts, stack errors, minutes to finish, and Workplace Standard checks met.',
                 '<strong>Qualitative:</strong> what happened before Avery lost track, the cue Avery noticed, the strategy Avery used, and what Avery said about how it went.',
-                '<strong>Dignity of risk:</strong> slower work alone isn’t an emergency, and Avery can make and fix ordinary folding mistakes.',
+                '<strong>Dignity of risk:</strong> slower work isn’t a safety concern, and Avery can make and fix ordinary folding mistakes.',
                 '<strong>Safety line:</strong> an unlocked step stool or a blocked aisle gets fixed right away. Then explain what happened and ask Avery’s view.',
               ] },
               { type: 'p', html: 'Missing an idea? Revisit Module 7 for data and Module 8 for safety.' },
-            ],
-          },
-        },
-        {
-          id: 'cap-part6',
-          kind: 'Try it',
-          title: 'Part 6: Communication and the decision',
-          lead: 'Plan who talks to whom, and what evidence will change the plan.',
-          activity: {
-            type: 'write',
-            items: [
-              { id: 'cap-communication', prompt: 'How will Avery, Ms. Patel, coworkers, and you each communicate?' },
-              { id: 'cap-decision', prompt: 'What evidence would lead you to keep, revise, or stop the plan?' },
-            ],
-            model: [
-              { type: 'list', items: [
-                '<strong>Avery:</strong> uses a practiced question when it’s hard to restart: “Can you show me which section I was on?”',
-                '<strong>Ms. Patel:</strong> confirms the standard, approves supports, and gives feedback directly to Avery.',
-                '<strong>Coworkers:</strong> answer Avery’s questions the way they would for any new worker.',
-                '<strong>Coach:</strong> teaches, collects data, fades, and reports through the program.',
-                '<strong>Decision:</strong> keep the plan if restarts on Avery’s own rise and quality holds. Revise it if prompts stay level. Stop using the clip once Avery restarts without it.',
-              ] },
-              { type: 'p', html: 'Missing an idea? Revisit Module 1 for roles, Module 6 for communication, and Module 7 for decisions.' },
             ],
           },
         },
@@ -3004,8 +2986,6 @@ const COURSE = {
               'Will natural cues take over as your prompts fade?',
               'Does the support trial include both performance data and Avery’s feedback?',
               'Are the safety lines specific, and tied to the store’s procedures?',
-              'Does every person have a clear part in the communication?',
-              'What evidence would lead you to revise or stop the plan?',
             ] },
           ],
         },
@@ -3031,7 +3011,7 @@ const COURSE = {
             items: [
               { id: 'cap-begin', prompt: 'One practice you will begin' },
               { id: 'cap-reduce', prompt: 'One practice you will reduce or stop' },
-              { id: 'cap-ask', prompt: 'One question to bring to your supervisor' },
+              { id: 'cap-ask', prompt: 'One question to bring to a supervisor: the workplace supervisor, your work experience coordinator, or the student’s classroom teacher' },
             ],
             model: [
               { type: 'list', items: [
@@ -3044,6 +3024,44 @@ const COURSE = {
           },
         },
         {
+          id: 'cap-reference',
+          kind: 'Keep it handy',
+          title: 'Your job coach reference sheet',
+          lead: 'The course on one page. Print it, or save it as a PDF, and keep it where you’ll see it before a shift.',
+          blocks: [
+            { type: 'printSheet',
+              title: 'Job coach do’s and don’ts',
+              intro: 'The big goal: a student doing a real job to the Workplace Standard, as independently as possible, with you needed less and less.',
+              columns: [
+                { title: 'Do', tone: 'yellow', items: [
+                  '<strong>Coach, then step back.</strong> The student is the worker. You’re there to teach.',
+                  '<strong>Let the natural cue work first,</strong> and give ample wait time before you prompt.',
+                  '<strong>Use the least help that works,</strong> then fade it.',
+                  '<strong>Show, don’t just tell.</strong> Model, point, and use visuals, not only words.',
+                  '<strong>Teach the student to ask the supervisor and coworkers directly.</strong>',
+                  '<strong>Let the student choose and try supports,</strong> then decide with data and their feedback.',
+                  '<strong>Write observable notes every day,</strong> strengths as well as concerns.',
+                  '<strong>Celebrate progress like an adult:</strong> specific praise, and now and then a high five or fist bump.',
+                  '<strong>Have an absence plan:</strong> the student tells the work site, or you do.',
+                  '<strong>Bring concerns to the work experience coordinator.</strong> You’re part of a team.',
+                ] },
+                { title: 'Don’t', tone: 'coral', items: [
+                  '<strong>Don’t do the work for the student,</strong> even when you’re short on time.',
+                  '<strong>Don’t repeat or rephrase too soon.</strong> Silence is thinking time.',
+                  '<strong>Don’t answer for the student</strong> when a coworker asks them something.',
+                  '<strong>Don’t be the entertainment.</strong> Build trust through respect and consistency, and be firm when you need to be.',
+                  '<strong>Don’t use labels</strong> like “lazy” or “refused” in your notes. Write what you saw.',
+                  '<strong>Don’t raise a score to be kind,</strong> or compare students with each other.',
+                  '<strong>Don’t treat every mistake as an emergency.</strong> Step in right away only for real danger.',
+                  '<strong>Don’t share student information</strong> outside the team.',
+                  '<strong>Don’t use tangible rewards</strong> like candy or coffee.',
+                  '<strong>Don’t go it alone.</strong> Ask for support when you need it. Setbacks are information, not failure.',
+                ] },
+              ],
+              closing: 'Every student is different. When in doubt, ask: “Is the student doing the work, and am I needed less than last week?”' },
+          ],
+        },
+        {
           id: 'cap-questions',
           kind: 'Your questions',
           title: 'What questions do you still have?',
@@ -3053,17 +3071,30 @@ const COURSE = {
           ] },
         },
         {
+          id: 'cap-evaluation',
+          kind: 'Course evaluation',
+          title: 'Tell us about the course',
+          lead: 'A few quick questions to help us improve the course. Your supervisor sees your answers.',
+          activity: { type: 'survey', items: [
+            { id: 'cap-eval-useful', prompt: 'How useful was this course for your work as a job coach?', options: ['1', '2', '3', '4', '5'], low: 'Not useful', high: 'Very useful' },
+            { id: 'cap-eval-clear', prompt: 'How clear were the explanations and examples?', options: ['1', '2', '3', '4', '5'], low: 'Not clear', high: 'Very clear' },
+            { id: 'cap-eval-ready', prompt: 'How prepared do you feel to use what you learned at your job site?', options: ['1', '2', '3', '4', '5'], low: 'Not prepared', high: 'Very prepared' },
+            { id: 'cap-eval-helped', prompt: 'What helped you most?', optional: true },
+            { id: 'cap-eval-change', prompt: 'What should we change or add?', optional: true },
+          ] },
+        },
+        {
           id: 'cap-job-site',
           kind: 'Job-site action',
           title: 'Job-site action',
           lead: 'Do one of these, then come back and record it. You can finish the capstone now and record this later.',
           blocks: [
             { type: 'cards', items: [
-              { title: 'At your site', tone: 'yellow', items: ['Choose one student and one task. Use the six parts of the capstone to write or update that student’s plan with your work experience coordinator. Use initials only.'] },
+              { title: 'At your site', tone: 'yellow', items: ['Choose one student and one task. With your work experience coordinator, write or update that student’s plan using the five parts of the capstone: goal and barrier; task analysis and the Workplace Standard; chaining, cues, and fading; a support trial; and data and safety. Use initials only.'] },
               { title: 'Or, from past practice', tone: 'gray', items: ['Choose one plan already in use at your site. Check it with the revision questions, and note one part you would change. Use initials only.'] },
             ] },
           ],
-          activity: { type: 'action', id: 'cap-action', prompt: 'Do one: choose one student and one task, and use the six parts of the capstone to write or update that student’s plan with your work experience coordinator. Or: check a plan already in use at your site with the revision questions, and note one part you would change. Use initials only.' },
+          activity: { type: 'action', id: 'cap-action', prompt: 'Do one: choose one student and one task, and with your work experience coordinator, write or update that student’s plan using the five parts of the capstone: goal and barrier; task analysis and the Workplace Standard; chaining, cues, and fading; a support trial; and data and safety. Or: check a plan already in use at your site with the revision questions, and note one part you would change. Use initials only.' },
         },
       ],
     },

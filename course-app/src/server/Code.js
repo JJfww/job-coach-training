@@ -119,6 +119,18 @@ function saveResponse(entry) {
     if (!answer) throw new Error('Write a response before you save.');
     row.Answer = answer;
     row.Correct = '';
+  } else if (activity.type === 'survey') {
+    // Course evaluation: a rating (option number) or a short text answer. Each save is a new row.
+    if (item.options) {
+      const choice = Number(entry.answer);
+      if (!Number.isInteger(choice) || choice < 0 || choice >= item.options.length) throw new Error('Choose a rating.');
+      row.Answer = item.options[choice];
+    } else {
+      const answer = String(entry.answer || '').trim();
+      if (!answer) throw new Error('Write a response before you save.');
+      row.Answer = answer;
+    }
+    row.Correct = '';
   } else if (activity.type === 'questions') {
     const answer = entry.none === true ? NO_QUESTIONS : String(entry.answer || '').trim();
     if (!answer) throw new Error('Write your question, or check “No questions right now.”');
@@ -132,7 +144,7 @@ function saveResponse(entry) {
   }
   return withLock_(() => {
     const answeredBefore = recordsFor_(email).responses.some((existing) => existing.Item === item.id);
-    if (activity.type === 'write' || activity.type === 'questions' || !answeredBefore) {
+    if (activity.type === 'write' || activity.type === 'questions' || activity.type === 'survey' || !answeredBefore) {
       row.Time = new Date();
       append_('Responses', row);
     }

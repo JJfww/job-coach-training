@@ -34,6 +34,10 @@ export function loadServer({ setup = true } = {}) {
 export function answerAll(env, module, wrong = () => false) {
   const { server } = env;
   server.moduleItems_(module).forEach(({ activity, item }, i) => {
+    if (activity.type === "survey") {
+      if (!item.optional) server.saveResponse({ module: module.id, item: item.id, answer: 3 });
+      return;
+    }
     const answer = activity.type === "write" || activity.type === "questions" ? "A short response." : wrong(i) ? (item.answer + 1) % item.options.length : item.answer;
     server.saveResponse({ module: module.id, item: item.id, answer });
   });
